@@ -41,7 +41,7 @@
     "typology_codes_used": 419,
     "core_codes_used": 40,
     "avg_typology_codes_per_file": 17.37,
-    "avg_core_codes_per_file": 2.21
+    "avg_core_codes_per_file": 2.08
   },
   "theme_to_codes": {
     "population": {
@@ -3818,7 +3818,7 @@
       "themes": [
         "environment"
       ],
-      "num_files": 178
+      "num_files": 15
     },
     "N2": {
       "name": "پوشش سبز",
@@ -3874,7 +3874,7 @@
       "themes": [
         "culture_sport_tourism"
       ],
-      "num_files": 105
+      "num_files": 15
     },
     "C4": {
       "name": "مشارکت فرهنگی",
@@ -3898,7 +3898,7 @@
       "themes": [
         "urban_governance"
       ],
-      "num_files": 72
+      "num_files": 15
     },
     "G2": {
       "name": "پاسخگویی",
@@ -3906,7 +3906,7 @@
       "themes": [
         "urban_governance"
       ],
-      "num_files": 72
+      "num_files": 15
     },
     "G3": {
       "name": "هماهنگی نهادی",
@@ -3914,7 +3914,7 @@
       "themes": [
         "urban_governance"
       ],
-      "num_files": 72
+      "num_files": 15
     },
     "G4": {
       "name": "ظرفیت اجرا",
@@ -3922,7 +3922,7 @@
       "themes": [
         "urban_governance"
       ],
-      "num_files": 72
+      "num_files": 15
     },
     "G5": {
       "name": "یادگیری نهادی",
@@ -3930,7 +3930,7 @@
       "themes": [
         "urban_governance"
       ],
-      "num_files": 72
+      "num_files": 15
     },
     "R1": {
       "name": "اتصال به شبکه شهری",
@@ -32976,111 +32976,21 @@
       "xlsx/مجوزهای اعطایی معاونت مطبوعاتی.xlsx"
     ],
     "C3": [
-      "csv/agriculture-in-isfahan-province-sub-section-of-plant-protection-2016-2019.csv",
-      "csv/comparison-of-the-development-of-aquaculture-and-the-production-of-various-types-of-aquatic-animals-in-the-province-2012-2018.csv",
-      "csv/forecasting-the-objectives-of-the-6th-fisheries-program-of-isfahan-province-in-aquaculture-varieties-tons-2012-2018.csv",
       "csv/operating-horticulture-and-its-productions-by-province-2020.csv",
-      "csv/production-forecast-and-objectives-of-the-proposed-fisheries-program-of-isfahan-province-in-aquaculture-2022.csv",
-      "csv/production-in-the-aquaculture-sub-sector-of-the-province-2012-2018.csv",
-      "csv/production-of-vegetative-bases-in-tissue-culture-units-2019.csv",
-      "csv/t-dd-khrwjy-mwrd-ntzr-w-pysh-qmty-yrnyn-bh-tfkykh-nw-qmt-2016-t-2020.csv",
-      "csv/the-horticulture-management-programs-in-the-sixth-development-program-are-in-line-with-the-high-level-programs-2018-2013.csv",
-      "csv/the-number-of-expected-exit-and-pre-residency-of-iranians-by-type-of-residence-2016-to-2020.csv",
-      "pdf/gzrsh-wd-yt-jtm-y-w-frhngy-yrn-tbstn-1400.pdf",
       "pdf/لیست فیلم های سینمایی تولید شده.pdf",
-      "pdf/معرفی اداره کل سینمایی کانون پرورش فکری.pdf",
-      "pdf/کانون و تعداد کلاس1404.pdf",
-      "xls/تعداد_سفرهای_روزانه_تولید_و_جذب_شده_به_تفکیک_مناطق_شهری_در_سال_98.xls",
-      "xls/تعداد_سفرهای_روزانه_تولید_و_جذب_شده_در_حاشیه_جنوبی__در_سال_1400.xls",
-      "xlsx/1396.xlsx",
-      "xlsx/Alborz.xlsx",
-      "xlsx/Ardabil.xlsx",
-      "xlsx/Azerbaijan gharbi.xlsx",
-      "xlsx/Azerbaijan sharghi.xlsx",
-      "xlsx/E-Services-1401.xlsx",
-      "xlsx/E-Services-1402.xlsx",
-      "xlsx/E-Services-1403.xlsx",
-      "xlsx/FARSE.xlsx",
       "xlsx/Imamzadeh.xlsx",
-      "xlsx/Markazi.xlsx",
       "xlsx/Mosque.xlsx",
       "xlsx/branches.xlsx",
       "xlsx/busher.xlsx",
-      "xlsx/chaharmahal va bakhtiyari.xlsx",
-      "xlsx/esfahan.xlsx",
-      "xlsx/festival-1394-1398.xlsx",
-      "xlsx/khabarnameh.xlsx",
-      "xlsx/moshaveran-tarvij.xlsx",
-      "xlsx/ne_jaygah_eefo_1399-1403_v2-1405-03-05-14050410133856.xlsx",
-      "xlsx/ts_kol_safar_boomi_ahdaf_asli_1404-01-14050229145850.xlsx",
-      "xlsx/ts_kol_safar_ostan_bazdid_1404-01-14050230131810.xlsx",
-      "xlsx/ts_kol_safar_ostan_maghsad_1404-01-14050230132101.xlsx",
-      "xlsx/ts_nshe_boomi_e-shabane_noe_eghamatgah_1404-01-14050230132518.xlsx",
-      "xlsx/ts_nshe_safar_ostan_bazdid_1404-01-14050230132744.xlsx",
-      "xlsx/ts_nshe_safar_ostan_maghsad_1404-01-14050230133013.xlsx",
-      "xlsx/ts_safar_be-shabane_ahdaf_asli_1404-01-14050230133545.xlsx",
-      "xlsx/ts_safar_be-shabane_ostan_bazdid_1404-01-14050230135141.xlsx",
-      "xlsx/ts_safar_be-shabane_ostan_maghsad_1404-01-14050230135835.xlsx",
-      "xlsx/ts_safar_be-shabane_shive_safar_1404-01-14050230141012.xlsx",
-      "xlsx/ts_safar_boomi_noe_safar_1404-01-14050230141214.xlsx",
-      "xlsx/ts_safar_boomi_shive_safar_1404-01-14050230141716.xlsx",
-      "xlsx/ts_safar_e-shabane_ahdaf_asli_1404-01-14050230141932.xlsx",
-      "xlsx/ts_safar_e-shabane_ostan_bazdid_1404-01-14050230142821.xlsx",
-      "xlsx/ts_safar_e-shabane_ostan_maghsad_1404-01-14050230143534.xlsx",
-      "xlsx/ts_safar_e-shabane_shive_safar_1404-01-14050230144005.xlsx",
-      "xlsx/visit-1396.xlsx",
       "xlsx/visit-1397.xlsx",
-      "xlsx/zanjan.xlsx",
-      "xlsx/آمار بازديد هاي سال 97 به تفكيك روز هاي هفته.xlsx",
-      "xlsx/آمار تعداد نظرسنجی .xlsx",
       "xlsx/آمار رسمی و فراداده سازمان امور سینمایی ( مرکز آمار) (1) (1).xlsx",
-      "xlsx/آمار سال 96 و 97.xlsx",
-      "xlsx/آمار سالن های سینمایی فعال کشور.xlsx",
-      "xlsx/آمار سفرهای نوروزی ایرانیان1404.xlsx",
-      "xlsx/آمار سینماهای فعال کشور.xlsx",
-      "xlsx/آمار فروش تئاتر.xlsx",
-      "xlsx/احداث تاسیسات گردشگری- وزارت میراث فرهنگی، صنایع دستی و گردشگری.xlsx",
       "xlsx/اعتبارنامه سمن های جوانان.xlsx",
-      "xlsx/باشگاه های ورزشی-1403-07-17.xlsx",
-      "xlsx/تاسیسات-نهایی.xlsx",
-      "xlsx/تعداد_اماکن_ورزشی_دولتی_ویژه_بانوان_به_تفکیک_استان.xlsx",
-      "xlsx/جزییات ورزشکده های دولتی روستاها-1403-07-17.xlsx",
       "xlsx/جزییات ورزشکده های دولتی-1403-07-17.xlsx",
-      "xlsx/دارندگان درجه هنری رشته سینمایی از وزارت فرهنگ و ارشاد اسلامی.xlsx",
       "xlsx/دارندگان درجه هنری رشته هنرهای زیبا از وزارت فرهنگ و ارشاد اسلامی.xlsx",
-      "xlsx/سینمای ایران تا اردیبهشت 1404 در یک نگاه.xlsx",
-      "xlsx/صدور مجوز های تاسیسات گردشگری.xlsx",
-      "xlsx/فایل امار و فراداده- وزارت ورزش (4)(2).xlsx",
-      "xlsx/فراوانی تعداد فراگیران حوزه فرهنگ در سطح کشور به تفکیک استان‌ها.xlsx",
-      "xlsx/فراوانی موضوعات و مشکلات پرداخته شده در فعالیت های تبلیغی سطح کشور.xlsx",
       "xlsx/فراوانی هیئات مذهبی فعال (ویژه  نوجوانان) در سطح کشور.xlsx",
-      "xlsx/فراوانی کانون‌های فرهنگی فعال در سطح کشور .xlsx",
-      "xlsx/فراوانی کانون‌های نوحه سرایی فعال در سطح کشور .xlsx",
-      "xlsx/فهرست رساله های دکتری حمایت شده توسط وزارت ورزش و جوانان.xlsx",
-      "xlsx/فهرست رسانه های دارای مجوز 01-09-1404.xlsx",
-      "xlsx/فهرست طرح های پژوهشی حمایت شده توسط وزارت ورزش و جوانان.xlsx",
       "xlsx/فهرست مجوزهای نشریه داخلی از سال 1400 تا نیمه اول 1403.xlsx",
-      "xlsx/فهرست نمایندگی رسانه 01-09-1404.xlsx",
-      "xlsx/فهرست نمایندگی های دارای مجوز در سامانه جامع رسانه های کشور.xlsx",
-      "xlsx/فهرست_اماکن_ورزشی_تحت_اختیار_وزارت_ورزش_و_جوانان_بر_اساس_آدرس_جغرافیایی.xlsx",
-      "xlsx/لیست جوایز و جشنواره ها 1401.xlsx",
-      "xlsx/لیست جوایز و جشنواره ها 1402.xlsx",
       "xlsx/لیست جوایز و جشنواره ها 1403.xlsx",
-      "xlsx/لیست جوایز و جشنواره ها 1404.xlsx",
-      "xlsx/لیست موسسات فرهنگی دارای مجوز از وزارت فرهنگ و ارشاد اسلامی.xlsx",
-      "xlsx/مجوز احداث تاسیسات گردشگری 1404.xlsx",
-      "xlsx/مجوز موافقت اصولی تاسیسات گردشگری.xlsx",
-      "xlsx/مجوزهای اعطایی معاونت مطبوعاتی.xlsx",
-      "xlsx/موافقت_اصولی_گردشگری.xlsx",
-      "xlsx/پر فروش ترین تئاتر های سال 1403.xlsx",
-      "xlsx/پراکندگی_استانی_رسانه_ها.xlsx",
-      "xlsx/گزارش عملکرد برنامه عملیاتی روابط عمومی بهمن و اسفند 1404  -.xlsx",
-      "xlsx/گزارش عملکرد شاخص برگزاری رویدادهای ورزشی ویژه ساکن مناطق روستایی سال1404.xlsx",
-      "xlsx/گزارش کار  رده بندی سنی ۱۴۰۴-بنیاد ملی بازی رایانه.xlsx",
-      "xlsx/گزارش_کلی_فعالیت_های_معاونت_اطلاع_رسانی.xlsx",
-      "xlsx/یارانه روزنامه ها نوبت سوم_1672142.xlsx",
-      "xlsx/یارانه نشریات نوبت سوم_1672141.xlsx",
-      "xlsx/یارانه پایگاه خبری نوبت سوم_1672143.xlsx"
+      "xlsx/لیست موسسات فرهنگی دارای مجوز از وزارت فرهنگ و ارشاد اسلامی.xlsx"
     ],
     "C4": [
       "csv/agriculture-in-isfahan-province-sub-section-of-plant-protection-2016-2019.csv",
@@ -37701,372 +37611,87 @@
     ],
     "G1": [
       "csv/the-number-of-building-construction-permits-issued-including-construction-demolition-and-renovation-permits-by-the-municipalities-of-tehran-land-area-infrastructure-area-and-the-number-of-residential-.csv",
-      "pdf/mrwry-br-wdyt-bkhsh-khshwrzy-stn-thrn.pdf",
-      "pdf/navahi98.pdf",
-      "pdf/تعداد_حریق_و_خسارت_آن_در_شهر_تهران_در_سال_1400.pdf",
-      "pdf/تعداد_فضای_پارک_تامین_شده_توسط_شهرداری_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/تعداد_و_مساحت_بوستان_ها_و_فضای_سبز_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/عملکرد_یگان_حفاظت_شهرداری_تهران_در_ابلاغ_اخطاریه_و_پیش_آگهی_برحسب_مناطق_در_سال_98.pdf",
-      "pdf/مساحت_بوستانها_و_فضاهای_سبز_عمومی_درون_و_برون_شهرتهران_در_سال__98.pdf",
-      "txt/maliat_avarez-sanat.txt",
-      "txt/tedad_taghsimat.txt",
-      "xls/_____22___.xls",
-      "xls/maliat_avarez-sanat.xls",
-      "xls/tedad_taghsimat.xls",
-      "xls/آدرس مراکز فرهنگی ، خانه های قرآن و فرهنگسراهای شهر تهران به تفکیک مناطق 22گانه در سال 1401.xls",
-      "xls/آمار پراکندگی حریق و خسارت به تفکیک مناطق شهری تهران در سال 1401.xls",
-      "xls/آمار_مقایسه_ای_مراجعین_شرکت_شهرسالم_در_سال_99.xls",
-      "xls/اصفهان-شناسه_شهرداريها.xls",
-      "xls/تعداد بوستان_ها و فضای سبز به تفكیك مناطق 22 گانه و مساحت در سال1401.xls",
-      "xls/تعداد پیام های سامانه 137پلاس به تفکیک موضوع در سال 1401.xls",
       "xls/تعداد پیامهای سامانه 137پلاس بر اساس موضوعات عملکردی مناطق 22 گانه در سال 1401.xls",
       "xls/تقسیمات شهری بر حسب مناطق 22گانه شهرداری در سال 1401.xlsx.xls",
-      "xls/تهران-شهرداريها.xls",
       "xls/زنجان-شهرداريها.xls",
-      "xls/سرانه فضای سبز شهر تهران تا پایان سال 1403.xls",
       "xls/سيستان_و_بلوچستان-شناسه_شهرداريها.xls",
-      "xls/شناسه_شهرداريها-سمنان.xls",
-      "xls/فاز_اول_و_دوم_طرح_تحول_نگهداشت_در_سال_1400.xls",
       "xls/قزوين-شهرداريها.xls",
-      "xls/كردستان-شهرداريها.xls",
-      "xls/مراجعین_شرکت_شهرسالم_در_سال_های_98-96.xls",
-      "xls/مركزي-شهرداريها.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1401.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1403.xls",
-      "xls/مساحت،_تعداد__نواحی_مناطق_98.xls",
-      "xls/مساحت،_تعداد_محلات__98.xls",
       "xls/مقايسه تعداد فوت شدگان براساس مناطق شهرداري در سال 1401.xls",
-      "xls/مقايسه_فوت_شدگان_براساس_مناطق_شهرداري_درسال_هاي_98-97.xls",
-      "xls/هرمزگان-شهرداريها.xls",
-      "xls/همدان-شهرداريها.xls",
-      "xls/يزد-_شناسه_شهرداريها-1399.xls",
-      "xlsx/3.xlsx",
-      "xlsx/5.xlsx",
-      "xlsx/file_ geo_1404-14050504101221.xlsx",
       "xlsx/item1.xlsx",
-      "xlsx/maliat_avarez-sanat.xlsx",
-      "xlsx/tedad_taghsimat.xlsx",
-      "xlsx/آذربايجان_غربي-_شهرداريها.xlsx",
-      "xlsx/آمار_ایثارگران_شهرداری_تهران_به_تفکیک_ادارات_و_سازمان‌ها__و_مناطق_در_سال_1400.xlsx",
-      "xlsx/آمار_زیر_ساخت_های_مرتبط_با_مدیریت_بحران_براساس_مناطق_22_گانه_در_سال_1400.xlsx",
-      "xlsx/آمار_پراکندگی_حریق_و_خسارت_و_خدمات_ایمنی_به_تفکیک_مناطق_شهر_تهران_در_سال_1400.xlsx",
-      "xlsx/بودجه_سال_1400.xlsx",
-      "xlsx/بوشهر-شهرداريها.xlsx",
-      "xlsx/تبصره یک مشمول.xlsx",
-      "xlsx/تبصره یک معاف.xlsx",
       "xlsx/تعداد و مساحت بوستان ها و فضای سبز عمومی به تفكیك مناطق در سال 1403.xlsx",
-      "xlsx/تعداد_بوستان_ها_و_فضای_سبز_به_تفكیك_مناطق_و_مساحت__در_سال99.xlsx",
-      "xlsx/تعداد_و_مساحت_بوستانها_و_فضاهای_سبز_عمومی_تفكیك_مناطق_و_مساحت_در_سال_1400.xlsx",
-      "xlsx/تعداد_و_مساحت_ميادين_و_بازارهاي_روز_در_سال_1400.xlsx",
-      "xlsx/خوزستان-شهرداريها.xlsx",
-      "xlsx/درآمد_سال_1400.xlsx",
-      "xlsx/عناوین_کتب_تالیفی_و_ترجمه_ای_و_گزارشهای_علمی_چاپ_شده__از_ابتدای_سال_1400.xlsx",
-      "xlsx/فهرست پارکهای علم و فناوری.xlsx",
       "xlsx/مجموعه_های_مختص_زنان_(مجموعه_های_شهربانو__شهردخت__بوستان_های_بانوان)_در_سال_1400.xlsx",
-      "xlsx/مجموعه_های_ورزشی_و_مساحت_و_زمین_های_چمن_برحسب_مناطق_22گانه_در_سال_1400.xlsx",
-      "xlsx/مجوزهای مشمول.xlsx",
-      "xlsx/مجوزهای معاف.xlsx",
-      "xlsx/مساحت_بوستان_ها_و_فضای_سبز__در_سال99.xlsx",
       "xlsx/مشمول_تبصره_یک.xlsx",
       "xlsx/معاف_تبصر_یک.xlsx",
-      "xlsx/منتخب_مصوبات_کمیسیون_ماده_پنج_در_سال_1400.xlsx",
-      "xlsx/گزارش_موضوعات_مرکز_سامانه_مدیریت_شهری_و_نظارت_همگانی(۱۳۷_پلاس)_سال_1400.xlsx",
       "xlsx/یارانه حمایتی خبر گزاری ها.xlsx"
     ],
     "G2": [
       "csv/the-number-of-building-construction-permits-issued-including-construction-demolition-and-renovation-permits-by-the-municipalities-of-tehran-land-area-infrastructure-area-and-the-number-of-residential-.csv",
-      "pdf/mrwry-br-wdyt-bkhsh-khshwrzy-stn-thrn.pdf",
-      "pdf/navahi98.pdf",
-      "pdf/تعداد_حریق_و_خسارت_آن_در_شهر_تهران_در_سال_1400.pdf",
-      "pdf/تعداد_فضای_پارک_تامین_شده_توسط_شهرداری_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/تعداد_و_مساحت_بوستان_ها_و_فضای_سبز_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/عملکرد_یگان_حفاظت_شهرداری_تهران_در_ابلاغ_اخطاریه_و_پیش_آگهی_برحسب_مناطق_در_سال_98.pdf",
-      "pdf/مساحت_بوستانها_و_فضاهای_سبز_عمومی_درون_و_برون_شهرتهران_در_سال__98.pdf",
-      "txt/maliat_avarez-sanat.txt",
-      "txt/tedad_taghsimat.txt",
-      "xls/_____22___.xls",
-      "xls/maliat_avarez-sanat.xls",
-      "xls/tedad_taghsimat.xls",
-      "xls/آدرس مراکز فرهنگی ، خانه های قرآن و فرهنگسراهای شهر تهران به تفکیک مناطق 22گانه در سال 1401.xls",
-      "xls/آمار پراکندگی حریق و خسارت به تفکیک مناطق شهری تهران در سال 1401.xls",
-      "xls/آمار_مقایسه_ای_مراجعین_شرکت_شهرسالم_در_سال_99.xls",
-      "xls/اصفهان-شناسه_شهرداريها.xls",
-      "xls/تعداد بوستان_ها و فضای سبز به تفكیك مناطق 22 گانه و مساحت در سال1401.xls",
-      "xls/تعداد پیام های سامانه 137پلاس به تفکیک موضوع در سال 1401.xls",
       "xls/تعداد پیامهای سامانه 137پلاس بر اساس موضوعات عملکردی مناطق 22 گانه در سال 1401.xls",
       "xls/تقسیمات شهری بر حسب مناطق 22گانه شهرداری در سال 1401.xlsx.xls",
-      "xls/تهران-شهرداريها.xls",
       "xls/زنجان-شهرداريها.xls",
-      "xls/سرانه فضای سبز شهر تهران تا پایان سال 1403.xls",
       "xls/سيستان_و_بلوچستان-شناسه_شهرداريها.xls",
-      "xls/شناسه_شهرداريها-سمنان.xls",
-      "xls/فاز_اول_و_دوم_طرح_تحول_نگهداشت_در_سال_1400.xls",
       "xls/قزوين-شهرداريها.xls",
-      "xls/كردستان-شهرداريها.xls",
-      "xls/مراجعین_شرکت_شهرسالم_در_سال_های_98-96.xls",
-      "xls/مركزي-شهرداريها.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1401.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1403.xls",
-      "xls/مساحت،_تعداد__نواحی_مناطق_98.xls",
-      "xls/مساحت،_تعداد_محلات__98.xls",
       "xls/مقايسه تعداد فوت شدگان براساس مناطق شهرداري در سال 1401.xls",
-      "xls/مقايسه_فوت_شدگان_براساس_مناطق_شهرداري_درسال_هاي_98-97.xls",
-      "xls/هرمزگان-شهرداريها.xls",
-      "xls/همدان-شهرداريها.xls",
-      "xls/يزد-_شناسه_شهرداريها-1399.xls",
-      "xlsx/3.xlsx",
-      "xlsx/5.xlsx",
-      "xlsx/file_ geo_1404-14050504101221.xlsx",
       "xlsx/item1.xlsx",
-      "xlsx/maliat_avarez-sanat.xlsx",
-      "xlsx/tedad_taghsimat.xlsx",
-      "xlsx/آذربايجان_غربي-_شهرداريها.xlsx",
-      "xlsx/آمار_ایثارگران_شهرداری_تهران_به_تفکیک_ادارات_و_سازمان‌ها__و_مناطق_در_سال_1400.xlsx",
-      "xlsx/آمار_زیر_ساخت_های_مرتبط_با_مدیریت_بحران_براساس_مناطق_22_گانه_در_سال_1400.xlsx",
-      "xlsx/آمار_پراکندگی_حریق_و_خسارت_و_خدمات_ایمنی_به_تفکیک_مناطق_شهر_تهران_در_سال_1400.xlsx",
-      "xlsx/بودجه_سال_1400.xlsx",
-      "xlsx/بوشهر-شهرداريها.xlsx",
-      "xlsx/تبصره یک مشمول.xlsx",
-      "xlsx/تبصره یک معاف.xlsx",
       "xlsx/تعداد و مساحت بوستان ها و فضای سبز عمومی به تفكیك مناطق در سال 1403.xlsx",
-      "xlsx/تعداد_بوستان_ها_و_فضای_سبز_به_تفكیك_مناطق_و_مساحت__در_سال99.xlsx",
-      "xlsx/تعداد_و_مساحت_بوستانها_و_فضاهای_سبز_عمومی_تفكیك_مناطق_و_مساحت_در_سال_1400.xlsx",
-      "xlsx/تعداد_و_مساحت_ميادين_و_بازارهاي_روز_در_سال_1400.xlsx",
-      "xlsx/خوزستان-شهرداريها.xlsx",
-      "xlsx/درآمد_سال_1400.xlsx",
-      "xlsx/عناوین_کتب_تالیفی_و_ترجمه_ای_و_گزارشهای_علمی_چاپ_شده__از_ابتدای_سال_1400.xlsx",
-      "xlsx/فهرست پارکهای علم و فناوری.xlsx",
       "xlsx/مجموعه_های_مختص_زنان_(مجموعه_های_شهربانو__شهردخت__بوستان_های_بانوان)_در_سال_1400.xlsx",
-      "xlsx/مجموعه_های_ورزشی_و_مساحت_و_زمین_های_چمن_برحسب_مناطق_22گانه_در_سال_1400.xlsx",
-      "xlsx/مجوزهای مشمول.xlsx",
-      "xlsx/مجوزهای معاف.xlsx",
-      "xlsx/مساحت_بوستان_ها_و_فضای_سبز__در_سال99.xlsx",
       "xlsx/مشمول_تبصره_یک.xlsx",
       "xlsx/معاف_تبصر_یک.xlsx",
-      "xlsx/منتخب_مصوبات_کمیسیون_ماده_پنج_در_سال_1400.xlsx",
-      "xlsx/گزارش_موضوعات_مرکز_سامانه_مدیریت_شهری_و_نظارت_همگانی(۱۳۷_پلاس)_سال_1400.xlsx",
       "xlsx/یارانه حمایتی خبر گزاری ها.xlsx"
     ],
     "G3": [
       "csv/the-number-of-building-construction-permits-issued-including-construction-demolition-and-renovation-permits-by-the-municipalities-of-tehran-land-area-infrastructure-area-and-the-number-of-residential-.csv",
-      "pdf/mrwry-br-wdyt-bkhsh-khshwrzy-stn-thrn.pdf",
-      "pdf/navahi98.pdf",
-      "pdf/تعداد_حریق_و_خسارت_آن_در_شهر_تهران_در_سال_1400.pdf",
-      "pdf/تعداد_فضای_پارک_تامین_شده_توسط_شهرداری_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/تعداد_و_مساحت_بوستان_ها_و_فضای_سبز_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/عملکرد_یگان_حفاظت_شهرداری_تهران_در_ابلاغ_اخطاریه_و_پیش_آگهی_برحسب_مناطق_در_سال_98.pdf",
-      "pdf/مساحت_بوستانها_و_فضاهای_سبز_عمومی_درون_و_برون_شهرتهران_در_سال__98.pdf",
-      "txt/maliat_avarez-sanat.txt",
-      "txt/tedad_taghsimat.txt",
-      "xls/_____22___.xls",
-      "xls/maliat_avarez-sanat.xls",
-      "xls/tedad_taghsimat.xls",
-      "xls/آدرس مراکز فرهنگی ، خانه های قرآن و فرهنگسراهای شهر تهران به تفکیک مناطق 22گانه در سال 1401.xls",
-      "xls/آمار پراکندگی حریق و خسارت به تفکیک مناطق شهری تهران در سال 1401.xls",
-      "xls/آمار_مقایسه_ای_مراجعین_شرکت_شهرسالم_در_سال_99.xls",
-      "xls/اصفهان-شناسه_شهرداريها.xls",
-      "xls/تعداد بوستان_ها و فضای سبز به تفكیك مناطق 22 گانه و مساحت در سال1401.xls",
-      "xls/تعداد پیام های سامانه 137پلاس به تفکیک موضوع در سال 1401.xls",
       "xls/تعداد پیامهای سامانه 137پلاس بر اساس موضوعات عملکردی مناطق 22 گانه در سال 1401.xls",
       "xls/تقسیمات شهری بر حسب مناطق 22گانه شهرداری در سال 1401.xlsx.xls",
-      "xls/تهران-شهرداريها.xls",
       "xls/زنجان-شهرداريها.xls",
-      "xls/سرانه فضای سبز شهر تهران تا پایان سال 1403.xls",
       "xls/سيستان_و_بلوچستان-شناسه_شهرداريها.xls",
-      "xls/شناسه_شهرداريها-سمنان.xls",
-      "xls/فاز_اول_و_دوم_طرح_تحول_نگهداشت_در_سال_1400.xls",
       "xls/قزوين-شهرداريها.xls",
-      "xls/كردستان-شهرداريها.xls",
-      "xls/مراجعین_شرکت_شهرسالم_در_سال_های_98-96.xls",
-      "xls/مركزي-شهرداريها.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1401.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1403.xls",
-      "xls/مساحت،_تعداد__نواحی_مناطق_98.xls",
-      "xls/مساحت،_تعداد_محلات__98.xls",
       "xls/مقايسه تعداد فوت شدگان براساس مناطق شهرداري در سال 1401.xls",
-      "xls/مقايسه_فوت_شدگان_براساس_مناطق_شهرداري_درسال_هاي_98-97.xls",
-      "xls/هرمزگان-شهرداريها.xls",
-      "xls/همدان-شهرداريها.xls",
-      "xls/يزد-_شناسه_شهرداريها-1399.xls",
-      "xlsx/3.xlsx",
-      "xlsx/5.xlsx",
-      "xlsx/file_ geo_1404-14050504101221.xlsx",
       "xlsx/item1.xlsx",
-      "xlsx/maliat_avarez-sanat.xlsx",
-      "xlsx/tedad_taghsimat.xlsx",
-      "xlsx/آذربايجان_غربي-_شهرداريها.xlsx",
-      "xlsx/آمار_ایثارگران_شهرداری_تهران_به_تفکیک_ادارات_و_سازمان‌ها__و_مناطق_در_سال_1400.xlsx",
-      "xlsx/آمار_زیر_ساخت_های_مرتبط_با_مدیریت_بحران_براساس_مناطق_22_گانه_در_سال_1400.xlsx",
-      "xlsx/آمار_پراکندگی_حریق_و_خسارت_و_خدمات_ایمنی_به_تفکیک_مناطق_شهر_تهران_در_سال_1400.xlsx",
-      "xlsx/بودجه_سال_1400.xlsx",
-      "xlsx/بوشهر-شهرداريها.xlsx",
-      "xlsx/تبصره یک مشمول.xlsx",
-      "xlsx/تبصره یک معاف.xlsx",
       "xlsx/تعداد و مساحت بوستان ها و فضای سبز عمومی به تفكیك مناطق در سال 1403.xlsx",
-      "xlsx/تعداد_بوستان_ها_و_فضای_سبز_به_تفكیك_مناطق_و_مساحت__در_سال99.xlsx",
-      "xlsx/تعداد_و_مساحت_بوستانها_و_فضاهای_سبز_عمومی_تفكیك_مناطق_و_مساحت_در_سال_1400.xlsx",
-      "xlsx/تعداد_و_مساحت_ميادين_و_بازارهاي_روز_در_سال_1400.xlsx",
-      "xlsx/خوزستان-شهرداريها.xlsx",
-      "xlsx/درآمد_سال_1400.xlsx",
-      "xlsx/عناوین_کتب_تالیفی_و_ترجمه_ای_و_گزارشهای_علمی_چاپ_شده__از_ابتدای_سال_1400.xlsx",
-      "xlsx/فهرست پارکهای علم و فناوری.xlsx",
       "xlsx/مجموعه_های_مختص_زنان_(مجموعه_های_شهربانو__شهردخت__بوستان_های_بانوان)_در_سال_1400.xlsx",
-      "xlsx/مجموعه_های_ورزشی_و_مساحت_و_زمین_های_چمن_برحسب_مناطق_22گانه_در_سال_1400.xlsx",
-      "xlsx/مجوزهای مشمول.xlsx",
-      "xlsx/مجوزهای معاف.xlsx",
-      "xlsx/مساحت_بوستان_ها_و_فضای_سبز__در_سال99.xlsx",
       "xlsx/مشمول_تبصره_یک.xlsx",
       "xlsx/معاف_تبصر_یک.xlsx",
-      "xlsx/منتخب_مصوبات_کمیسیون_ماده_پنج_در_سال_1400.xlsx",
-      "xlsx/گزارش_موضوعات_مرکز_سامانه_مدیریت_شهری_و_نظارت_همگانی(۱۳۷_پلاس)_سال_1400.xlsx",
       "xlsx/یارانه حمایتی خبر گزاری ها.xlsx"
     ],
     "G4": [
       "csv/the-number-of-building-construction-permits-issued-including-construction-demolition-and-renovation-permits-by-the-municipalities-of-tehran-land-area-infrastructure-area-and-the-number-of-residential-.csv",
-      "pdf/mrwry-br-wdyt-bkhsh-khshwrzy-stn-thrn.pdf",
-      "pdf/navahi98.pdf",
-      "pdf/تعداد_حریق_و_خسارت_آن_در_شهر_تهران_در_سال_1400.pdf",
-      "pdf/تعداد_فضای_پارک_تامین_شده_توسط_شهرداری_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/تعداد_و_مساحت_بوستان_ها_و_فضای_سبز_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/عملکرد_یگان_حفاظت_شهرداری_تهران_در_ابلاغ_اخطاریه_و_پیش_آگهی_برحسب_مناطق_در_سال_98.pdf",
-      "pdf/مساحت_بوستانها_و_فضاهای_سبز_عمومی_درون_و_برون_شهرتهران_در_سال__98.pdf",
-      "txt/maliat_avarez-sanat.txt",
-      "txt/tedad_taghsimat.txt",
-      "xls/_____22___.xls",
-      "xls/maliat_avarez-sanat.xls",
-      "xls/tedad_taghsimat.xls",
-      "xls/آدرس مراکز فرهنگی ، خانه های قرآن و فرهنگسراهای شهر تهران به تفکیک مناطق 22گانه در سال 1401.xls",
-      "xls/آمار پراکندگی حریق و خسارت به تفکیک مناطق شهری تهران در سال 1401.xls",
-      "xls/آمار_مقایسه_ای_مراجعین_شرکت_شهرسالم_در_سال_99.xls",
-      "xls/اصفهان-شناسه_شهرداريها.xls",
-      "xls/تعداد بوستان_ها و فضای سبز به تفكیك مناطق 22 گانه و مساحت در سال1401.xls",
-      "xls/تعداد پیام های سامانه 137پلاس به تفکیک موضوع در سال 1401.xls",
       "xls/تعداد پیامهای سامانه 137پلاس بر اساس موضوعات عملکردی مناطق 22 گانه در سال 1401.xls",
       "xls/تقسیمات شهری بر حسب مناطق 22گانه شهرداری در سال 1401.xlsx.xls",
-      "xls/تهران-شهرداريها.xls",
       "xls/زنجان-شهرداريها.xls",
-      "xls/سرانه فضای سبز شهر تهران تا پایان سال 1403.xls",
       "xls/سيستان_و_بلوچستان-شناسه_شهرداريها.xls",
-      "xls/شناسه_شهرداريها-سمنان.xls",
-      "xls/فاز_اول_و_دوم_طرح_تحول_نگهداشت_در_سال_1400.xls",
       "xls/قزوين-شهرداريها.xls",
-      "xls/كردستان-شهرداريها.xls",
-      "xls/مراجعین_شرکت_شهرسالم_در_سال_های_98-96.xls",
-      "xls/مركزي-شهرداريها.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1401.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1403.xls",
-      "xls/مساحت،_تعداد__نواحی_مناطق_98.xls",
-      "xls/مساحت،_تعداد_محلات__98.xls",
       "xls/مقايسه تعداد فوت شدگان براساس مناطق شهرداري در سال 1401.xls",
-      "xls/مقايسه_فوت_شدگان_براساس_مناطق_شهرداري_درسال_هاي_98-97.xls",
-      "xls/هرمزگان-شهرداريها.xls",
-      "xls/همدان-شهرداريها.xls",
-      "xls/يزد-_شناسه_شهرداريها-1399.xls",
-      "xlsx/3.xlsx",
-      "xlsx/5.xlsx",
-      "xlsx/file_ geo_1404-14050504101221.xlsx",
       "xlsx/item1.xlsx",
-      "xlsx/maliat_avarez-sanat.xlsx",
-      "xlsx/tedad_taghsimat.xlsx",
-      "xlsx/آذربايجان_غربي-_شهرداريها.xlsx",
-      "xlsx/آمار_ایثارگران_شهرداری_تهران_به_تفکیک_ادارات_و_سازمان‌ها__و_مناطق_در_سال_1400.xlsx",
-      "xlsx/آمار_زیر_ساخت_های_مرتبط_با_مدیریت_بحران_براساس_مناطق_22_گانه_در_سال_1400.xlsx",
-      "xlsx/آمار_پراکندگی_حریق_و_خسارت_و_خدمات_ایمنی_به_تفکیک_مناطق_شهر_تهران_در_سال_1400.xlsx",
-      "xlsx/بودجه_سال_1400.xlsx",
-      "xlsx/بوشهر-شهرداريها.xlsx",
-      "xlsx/تبصره یک مشمول.xlsx",
-      "xlsx/تبصره یک معاف.xlsx",
       "xlsx/تعداد و مساحت بوستان ها و فضای سبز عمومی به تفكیك مناطق در سال 1403.xlsx",
-      "xlsx/تعداد_بوستان_ها_و_فضای_سبز_به_تفكیك_مناطق_و_مساحت__در_سال99.xlsx",
-      "xlsx/تعداد_و_مساحت_بوستانها_و_فضاهای_سبز_عمومی_تفكیك_مناطق_و_مساحت_در_سال_1400.xlsx",
-      "xlsx/تعداد_و_مساحت_ميادين_و_بازارهاي_روز_در_سال_1400.xlsx",
-      "xlsx/خوزستان-شهرداريها.xlsx",
-      "xlsx/درآمد_سال_1400.xlsx",
-      "xlsx/عناوین_کتب_تالیفی_و_ترجمه_ای_و_گزارشهای_علمی_چاپ_شده__از_ابتدای_سال_1400.xlsx",
-      "xlsx/فهرست پارکهای علم و فناوری.xlsx",
       "xlsx/مجموعه_های_مختص_زنان_(مجموعه_های_شهربانو__شهردخت__بوستان_های_بانوان)_در_سال_1400.xlsx",
-      "xlsx/مجموعه_های_ورزشی_و_مساحت_و_زمین_های_چمن_برحسب_مناطق_22گانه_در_سال_1400.xlsx",
-      "xlsx/مجوزهای مشمول.xlsx",
-      "xlsx/مجوزهای معاف.xlsx",
-      "xlsx/مساحت_بوستان_ها_و_فضای_سبز__در_سال99.xlsx",
       "xlsx/مشمول_تبصره_یک.xlsx",
       "xlsx/معاف_تبصر_یک.xlsx",
-      "xlsx/منتخب_مصوبات_کمیسیون_ماده_پنج_در_سال_1400.xlsx",
-      "xlsx/گزارش_موضوعات_مرکز_سامانه_مدیریت_شهری_و_نظارت_همگانی(۱۳۷_پلاس)_سال_1400.xlsx",
       "xlsx/یارانه حمایتی خبر گزاری ها.xlsx"
     ],
     "G5": [
       "csv/the-number-of-building-construction-permits-issued-including-construction-demolition-and-renovation-permits-by-the-municipalities-of-tehran-land-area-infrastructure-area-and-the-number-of-residential-.csv",
-      "pdf/mrwry-br-wdyt-bkhsh-khshwrzy-stn-thrn.pdf",
-      "pdf/navahi98.pdf",
-      "pdf/تعداد_حریق_و_خسارت_آن_در_شهر_تهران_در_سال_1400.pdf",
-      "pdf/تعداد_فضای_پارک_تامین_شده_توسط_شهرداری_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/تعداد_و_مساحت_بوستان_ها_و_فضای_سبز_به_تفکیک_منطقه_در_سال_99.pdf",
       "pdf/عملکرد_یگان_حفاظت_شهرداری_تهران_در_ابلاغ_اخطاریه_و_پیش_آگهی_برحسب_مناطق_در_سال_98.pdf",
-      "pdf/مساحت_بوستانها_و_فضاهای_سبز_عمومی_درون_و_برون_شهرتهران_در_سال__98.pdf",
-      "txt/maliat_avarez-sanat.txt",
-      "txt/tedad_taghsimat.txt",
-      "xls/_____22___.xls",
-      "xls/maliat_avarez-sanat.xls",
-      "xls/tedad_taghsimat.xls",
-      "xls/آدرس مراکز فرهنگی ، خانه های قرآن و فرهنگسراهای شهر تهران به تفکیک مناطق 22گانه در سال 1401.xls",
-      "xls/آمار پراکندگی حریق و خسارت به تفکیک مناطق شهری تهران در سال 1401.xls",
-      "xls/آمار_مقایسه_ای_مراجعین_شرکت_شهرسالم_در_سال_99.xls",
-      "xls/اصفهان-شناسه_شهرداريها.xls",
-      "xls/تعداد بوستان_ها و فضای سبز به تفكیك مناطق 22 گانه و مساحت در سال1401.xls",
-      "xls/تعداد پیام های سامانه 137پلاس به تفکیک موضوع در سال 1401.xls",
       "xls/تعداد پیامهای سامانه 137پلاس بر اساس موضوعات عملکردی مناطق 22 گانه در سال 1401.xls",
       "xls/تقسیمات شهری بر حسب مناطق 22گانه شهرداری در سال 1401.xlsx.xls",
-      "xls/تهران-شهرداريها.xls",
       "xls/زنجان-شهرداريها.xls",
-      "xls/سرانه فضای سبز شهر تهران تا پایان سال 1403.xls",
       "xls/سيستان_و_بلوچستان-شناسه_شهرداريها.xls",
-      "xls/شناسه_شهرداريها-سمنان.xls",
-      "xls/فاز_اول_و_دوم_طرح_تحول_نگهداشت_در_سال_1400.xls",
       "xls/قزوين-شهرداريها.xls",
-      "xls/كردستان-شهرداريها.xls",
-      "xls/مراجعین_شرکت_شهرسالم_در_سال_های_98-96.xls",
-      "xls/مركزي-شهرداريها.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1401.xls",
-      "xls/مساحت بوستانها و فضاهای سبز عمومی شهر تهران در سال 1403.xls",
-      "xls/مساحت،_تعداد__نواحی_مناطق_98.xls",
-      "xls/مساحت،_تعداد_محلات__98.xls",
       "xls/مقايسه تعداد فوت شدگان براساس مناطق شهرداري در سال 1401.xls",
-      "xls/مقايسه_فوت_شدگان_براساس_مناطق_شهرداري_درسال_هاي_98-97.xls",
-      "xls/هرمزگان-شهرداريها.xls",
-      "xls/همدان-شهرداريها.xls",
-      "xls/يزد-_شناسه_شهرداريها-1399.xls",
-      "xlsx/3.xlsx",
-      "xlsx/5.xlsx",
-      "xlsx/file_ geo_1404-14050504101221.xlsx",
       "xlsx/item1.xlsx",
-      "xlsx/maliat_avarez-sanat.xlsx",
-      "xlsx/tedad_taghsimat.xlsx",
-      "xlsx/آذربايجان_غربي-_شهرداريها.xlsx",
-      "xlsx/آمار_ایثارگران_شهرداری_تهران_به_تفکیک_ادارات_و_سازمان‌ها__و_مناطق_در_سال_1400.xlsx",
-      "xlsx/آمار_زیر_ساخت_های_مرتبط_با_مدیریت_بحران_براساس_مناطق_22_گانه_در_سال_1400.xlsx",
-      "xlsx/آمار_پراکندگی_حریق_و_خسارت_و_خدمات_ایمنی_به_تفکیک_مناطق_شهر_تهران_در_سال_1400.xlsx",
-      "xlsx/بودجه_سال_1400.xlsx",
-      "xlsx/بوشهر-شهرداريها.xlsx",
-      "xlsx/تبصره یک مشمول.xlsx",
-      "xlsx/تبصره یک معاف.xlsx",
       "xlsx/تعداد و مساحت بوستان ها و فضای سبز عمومی به تفكیك مناطق در سال 1403.xlsx",
-      "xlsx/تعداد_بوستان_ها_و_فضای_سبز_به_تفكیك_مناطق_و_مساحت__در_سال99.xlsx",
-      "xlsx/تعداد_و_مساحت_بوستانها_و_فضاهای_سبز_عمومی_تفكیك_مناطق_و_مساحت_در_سال_1400.xlsx",
-      "xlsx/تعداد_و_مساحت_ميادين_و_بازارهاي_روز_در_سال_1400.xlsx",
-      "xlsx/خوزستان-شهرداريها.xlsx",
-      "xlsx/درآمد_سال_1400.xlsx",
-      "xlsx/عناوین_کتب_تالیفی_و_ترجمه_ای_و_گزارشهای_علمی_چاپ_شده__از_ابتدای_سال_1400.xlsx",
-      "xlsx/فهرست پارکهای علم و فناوری.xlsx",
       "xlsx/مجموعه_های_مختص_زنان_(مجموعه_های_شهربانو__شهردخت__بوستان_های_بانوان)_در_سال_1400.xlsx",
-      "xlsx/مجموعه_های_ورزشی_و_مساحت_و_زمین_های_چمن_برحسب_مناطق_22گانه_در_سال_1400.xlsx",
-      "xlsx/مجوزهای مشمول.xlsx",
-      "xlsx/مجوزهای معاف.xlsx",
-      "xlsx/مساحت_بوستان_ها_و_فضای_سبز__در_سال99.xlsx",
       "xlsx/مشمول_تبصره_یک.xlsx",
       "xlsx/معاف_تبصر_یک.xlsx",
-      "xlsx/منتخب_مصوبات_کمیسیون_ماده_پنج_در_سال_1400.xlsx",
-      "xlsx/گزارش_موضوعات_مرکز_سامانه_مدیریت_شهری_و_نظارت_همگانی(۱۳۷_پلاس)_سال_1400.xlsx",
       "xlsx/یارانه حمایتی خبر گزاری ها.xlsx"
     ],
     "H1": [
@@ -38856,184 +38481,21 @@
       "xlsx/گزارش آماری آزمون کارشناسی ارشد 1403.xlsx"
     ],
     "N1": [
-      "csv/b-qbl-brnmh-ryzy-dr-mtl-t-lgwy-khsht-stn-sfhn-fq-1402.csv",
-      "csv/description-of-programmable-water-scenario-in-isfahan-province-cultivation-pattern-studies-forecasted-to-2024.csv",
-      "csv/grain-age-control-operation-2019.csv",
-      "csv/msht-jngl-kry-w-twlyd-nhl-1399.csv",
-      "csv/nsbt-pshtybny-sndwq-hy-bznshstgy-1391-1400.csv",
-      "csv/number-and-area-of-agricultural-operations-by-water-and-rainfed-and-activity-type-and-province-2020.csv",
       "csv/number-and-area-of-agricultural-operations-by-water-and-rainfed-and-activity-type-and-province-cont-1-2020.csv",
       "csv/number-and-area-of-agricultural-operations-by-water-and-rainfed-and-activity-type-and-province-cont-2-2020.csv",
       "csv/number-and-capacity-of-open-wheat-storage-and-silos-by-type-2020.csv",
-      "csv/operating-farms-by-area-and-annual-production-of-grain-by-province-2020.csv",
-      "csv/production-and-waste-of-mushroom-farms-by-type-and-province-national-2020.csv",
-      "csv/programmable-water-in-studies-of-cultivation-pattern-in-isfahan-province-forecasted-to-2024.csv",
-      "csv/provincial-share-of-the-capacity-of-wheat-silos-percent-2016-2020.csv",
-      "csv/provincial-share-of-wheat-silos-percent-2016-2020.csv",
-      "csv/shm-stn-z-t-dd-sylwhy-dyr-gndm-drsd-1395-1399.csv",
-      "csv/shm-stn-z-zrfyt-sylwhy-dyr-gndm-drsd-1395-1399.csv",
-      "csv/shrh-snrywy-b-qbl-brnmh-ryzy-dr-mtl-t-lgwy-khsht-stn-sfhn-fq-1402.csv",
-      "csv/t-dd-w-zrfyt-sylwhy-dyr-w-nbr-dhkhyrh-gndm-br-hsb-nw-1399.csv",
-      "csv/the-area-of-forestry-and-seedling-production-2020.csv",
-      "csv/the-status-of-apiaries-in-mazandaran-province-2022.csv",
-      "csv/wd-yt-znbwrstn-hy-stn-mzndrn-1401.csv",
-      "json/اقلیم شناسی.json",
       "json/باران سنجی.json",
-      "json/تابش سنجی تکمیلی.json",
-      "json/جو بالا.json",
-      "json/دیدبانی ازنGAW.json",
       "json/ساحلی و جزیره ای.json",
-      "json/سنجش آلودگی زمینه جو.json",
       "json/سنجش باران اسیدی.json",
-      "json/سنجش گرد و غبار.json",
-      "json/سینوپتیک اصلی.json",
-      "json/سینوپتیک تکمیلی.json",
-      "json/هواشناسی کشاورزی.json",
-      "pdf/تعداد_ومساحت_بوستانهای_عمومی(با_احتساب_بوستانهای_جنگلی_درون_شهری)_به_تفكیك_مناطق_در_سال_98.pdf",
-      "pdf/مجموع_پسماند_خشک_و_تر_جمع_آوری_شده_به_تفکیک_منطقه__در_سال_1400.pdf",
       "pdf/مساحت_معابر(درختکاری،رفیوژ،لچکی،جنگل_كاري_داخل_محدوده)_به_تفکیک_منطقه_در_سال_99.pdf",
-      "txt/Kerayeh_Traktor_Tak_Dfrnsiel_ba_Ranandeh.txt",
-      "txt/arzehs_setandeh_silis.txt",
-      "txt/arzehs_tolid_silis.txt",
-      "txt/arzesh_sarmayeh_silis.txt",
-      "txt/bahrebardari.txt",
-      "txt/fire.txt",
-      "txt/fishing.txt",
-      "txt/goje.txt",
-      "txt/golabi-h.txt",
-      "txt/hold.txt",
-      "txt/holder.txt",
-      "txt/holders.txt",
-      "txt/holders3.txt",
-      "txt/hony.txt",
-      "txt/jungle.txt",
-      "txt/kasht.txt",
-      "txt/keshti.txt",
-      "txt/masahat.txt",
-      "txt/meghdar_estekhraj_silis.txt",
-      "txt/poroduct.txt",
-      "txt/pro.txt",
       "txt/rainy.txt",
-      "txt/sadd.txt",
-      "txt/sam.txt",
-      "txt/tedad_anva_makeyan_dar_parvaresh_sonati.txt",
-      "txt/tedad_derakht.txt",
       "txt/tedad_derkht.txt",
-      "txt/tolid.txt",
-      "txt/toolid.txt",
-      "txt/trees.txt",
-      "txt/tress.txt",
-      "xls/Kerayeh_Traktor_Tak_Dfrnsiel_ba_Ranandeh.xls",
-      "xls/arzehs_setandeh_silis.xls",
-      "xls/arzehs_tolid_silis.xls",
       "xls/arzesh_sarmayeh_silis.xls",
-      "xls/babaee.xls",
-      "xls/bahrebardari.xls",
-      "xls/fire.xls",
-      "xls/fishing.xls",
-      "xls/goje.xls",
-      "xls/golabi-h.xls",
-      "xls/hold.xls",
-      "xls/holder.xls",
-      "xls/holders.xls",
-      "xls/holders3.xls",
-      "xls/hony.xls",
-      "xls/jungle.xls",
-      "xls/kasht.xls",
-      "xls/keshti.xls",
-      "xls/masahat.xls",
-      "xls/meghdar_estekhraj_silis.xls",
-      "xls/ne_ab_masrafi_kargah_sanati_1402-14050503111026.xls",
-      "xls/poroduct.xls",
-      "xls/pro.xls",
-      "xls/rainy.xls",
-      "xls/sadd.xls",
-      "xls/sam.xls",
-      "xls/tedad_anva_makeyan_dar_parvaresh_sonati.xls",
-      "xls/tedad_derakht.xls",
-      "xls/tedad_derkht.xls",
-      "xls/tolid.xls",
-      "xls/toolid.xls",
-      "xls/trees.xls",
-      "xls/tress.xls",
-      "xls/آمار_بوستان_‌های_عمومی_شهر_تهران_بانضمام__تعداد_بوستان_های_جنگلی_درون_شهری_و_برون_شهری_به_تفكیك_مناطق_و_مساحت__در_سال98.xls",
-      "xls/آمار_تعداد_درختان_سوخته_شده_در_آتش_سوزي_ها__در_سال_98.xls",
-      "xls/اطلاعات پسماند جمع آوری شده به تفکیک ماههای سال1401.xls",
-      "xls/اطلاعات_پسماند_و_مجموع_تناژ_پسماند_خشک_و_تر_سال_1400.xls",
-      "xls/بیشینه،_کمینه_و_میانگین_ساعتی_غلظت_ذرات_معلق_و_پارامترهای_ساعتی_هواشناسی_بررسی_شده_در_سال_98.xls",
-      "xls/تعداد و مساحت ميادين و بازارهاي روز مناطق  22 گانه در سال 1401.xls",
-      "xls/تعداد_روزهای_آلوده_هوای_شهر_تهران_ار_نظر_شاخص_کیفیت_هوا_(AQI)_در_سال‌های98-95_(_برحسب_تعداد_روز_).xls",
-      "xls/تعداد_و_مساحت_پارك_هاي_عمومي_احداث_شده.xls",
       "xls/تعداد_ومساحت_بوستانهای_عمومی(با_احتساب_بوستانهای_جنگلی_درون_شهری)_احداث_شده_به_تفكیك_مناطق_در_سال_های_98-97.xls",
-      "xls/تناژ_روزانه_پسماند_خشک__جمع_آوری_شده_از_سطح_مناطق_22گانه_در_سال__98_-_کیلوگرم.xls",
-      "xls/ذرات_معلق_کمتر_از_10_میکرون_(PM10).xls",
-      "xls/عملکرد_مقایسه_ای_آلودگی_هوا_بر_اساس_ازن____(O3).xls",
-      "xls/مازندران-شهرداريها.xls",
-      "xls/متوسط روزانه پسماند تر جمع آوري شده در طرح مكانيزاسيون از سطح مناطق 22 گانه در سال 1401.xls",
-      "xls/متوسط_تناژ_روزانه_پسماند_تر_جمع_آوری_شده_از_سطح_مناطق_22گانه_در_سال_98_-کیلو_گرم.xls",
-      "xls/مجموع زباله خشک ارزشمند بدون دفعی و زباله ها خشک جمع آوری شده در مناطق  22 گانه در سال 1401.xls",
-      "xls/وقايع_حياتي_چهارگانه_شهرستان_تهران_در_سال_هاي_95-90.xls",
-      "xlsx/03مخازن_شهري_و_روستايي_1400.xlsx",
-      "xlsx/14050220نظارت های نظام مهندسی.xlsx",
-      "xlsx/Kerayeh_Traktor_Tak_Dfrnsiel_ba_Ranandeh.xlsx",
-      "xlsx/alodegi.xlsx",
-      "xlsx/amar.xlsx",
-      "xlsx/arzehs_setandeh_silis.xlsx",
-      "xlsx/arzehs_tolid_silis.xlsx",
-      "xlsx/arzesh_sarmayeh_silis.xlsx",
-      "xlsx/bahrebardari.xlsx",
-      "xlsx/baransani.xlsx",
-      "xlsx/bouye.xlsx",
-      "xlsx/eghlimshenasi2.xlsx",
-      "xlsx/fire.xlsx",
-      "xlsx/fishing.xlsx",
-      "xlsx/goje.xlsx",
-      "xlsx/golabi-h.xlsx",
-      "xlsx/havashenasikeshavarzi.xlsx",
-      "xlsx/hold.xlsx",
-      "xlsx/holder.xlsx",
-      "xlsx/holders.xlsx",
-      "xlsx/holders3.xlsx",
-      "xlsx/hony.xlsx",
       "xlsx/javbabla.xlsx",
-      "xlsx/jungle.xlsx",
-      "xlsx/kasht.xlsx",
-      "xlsx/keshti.xlsx",
-      "xlsx/masahat.xlsx",
-      "xlsx/meghdar_estekhraj_silis.xlsx",
-      "xlsx/p.xlsx",
-      "xlsx/poroduct.xlsx",
-      "xlsx/pro.xlsx",
-      "xlsx/radar.xlsx",
-      "xlsx/rainy.xlsx",
-      "xlsx/sadd.xlsx",
       "xlsx/sam.xlsx",
-      "xlsx/synoptic.xlsx",
-      "xlsx/tedad_anva_makeyan_dar_parvaresh_sonati.xlsx",
-      "xlsx/tedad_derakht.xlsx",
-      "xlsx/tedad_derkht.xlsx",
-      "xlsx/tolid.xlsx",
-      "xlsx/toolid.xlsx",
-      "xlsx/trees.xlsx",
-      "xlsx/tress.xlsx",
-      "xlsx/آمار شاخص هاي عملكردي دفتر پايش فراگير در سال 1403.xlsx",
-      "xlsx/اثرطبیعی ملی.xlsx",
-      "xlsx/ارزيابي عملكرد ادارات كل استان بصورت موردي(1).xlsx",
       "xlsx/اشتراك_فاضلاب_شهري_و_روستايي_1400.xlsx",
-      "xlsx/برنامه_هاي_پيشنهادي.xlsx",
-      "xlsx/تبصره_4.xlsx",
-      "xlsx/تصفيه_خانه_فاضلاب_شهري_و_روستايي_1400.xlsx",
-      "xlsx/جمعيت_تحت_پوشش_فاضلاب_شهري-روستايي_1400.xlsx",
-      "xlsx/سهم_آلاینده_های_CO_و_SO2__در_سال_99.xlsx",
-      "xlsx/سهم_آلاینده_های_NO2_و_PM10_در_سال_99.xlsx",
-      "xlsx/سهم_آلاینده_های__O3__و__PM2.5_در_سال_99.xlsx",
-      "xlsx/شاخص_آلودگی_هوا_در_سال_1400.xlsx",
-      "xlsx/شناسایی 14040101-14050215.xlsx",
-      "xlsx/طول_شبكه_جمع_آوري_فاضلاب_شهري_و_روستايي_1400.xlsx",
-      "xlsx/مفاد_برنامه99.xlsx",
-      "xlsx/مناطق حفاظت شده.xlsx",
-      "xlsx/پارکهای ملی.xlsx",
-      "xlsx/کیفیت_هوا_از_نظر_شاخص_کیفیت_هوا_(AQI)_در_سال_های1399-1394.xlsx"
+      "xlsx/طول_شبكه_جمع_آوري_فاضلاب_شهري_و_روستايي_1400.xlsx"
     ],
     "N2": [
       "txt/rainy.txt",
@@ -85788,7 +85250,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -86138,7 +85599,6 @@
         "PHY-144"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -90325,7 +89785,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -90499,7 +89958,6 @@
         "PHY-144"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -91274,7 +90732,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -91548,7 +91005,6 @@
         "PHY-144"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -93792,7 +93248,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -94910,7 +94365,6 @@
         "PHY-166"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -95359,7 +94813,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -95728,7 +95181,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -96900,7 +96352,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -96927,7 +96378,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -96951,7 +96401,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -96975,7 +96424,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -97002,7 +96450,6 @@
         "PHY-144"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -97088,7 +96535,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -97131,7 +96577,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -104323,7 +103768,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -104362,7 +103806,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -104389,7 +103832,6 @@
         "PHY-144"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -104598,7 +104040,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -106003,7 +105444,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -106294,7 +105734,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -106745,7 +106184,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -107934,7 +107372,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -109039,7 +108476,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -109904,7 +109340,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110421,7 +109856,6 @@
         "PHY-061"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110463,7 +109897,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110507,7 +109940,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110528,7 +109960,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110580,7 +110011,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110643,7 +110073,6 @@
         "BEH-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110664,7 +110093,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110685,7 +110113,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -110706,7 +110133,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -111227,7 +110653,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -111569,11 +110994,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -111621,11 +111041,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -112092,11 +111507,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -112117,11 +111527,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -112227,7 +111632,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -112637,7 +112041,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -112658,11 +112061,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -112716,7 +112114,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -112846,7 +112243,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -118965,7 +118361,6 @@
         "PHY-113"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -119335,7 +118730,6 @@
         "PHY-126"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -119358,7 +118752,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -119380,7 +118773,6 @@
         "PHY-126"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -119550,7 +118942,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -120433,7 +119824,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -120500,7 +119890,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -120748,7 +120137,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -120774,7 +120162,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121004,7 +120391,6 @@
         "PHY-062"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121037,7 +120423,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121063,7 +120448,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121089,7 +120473,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121117,7 +120500,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121525,7 +120907,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121558,7 +120939,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121647,7 +121027,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -121844,11 +121223,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -122061,7 +121435,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -122250,7 +121623,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -124697,7 +124069,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -124725,7 +124096,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -125015,7 +124385,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -125195,7 +124564,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -125719,7 +125087,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -125746,7 +125113,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -126109,11 +125475,6 @@
         "PHY-159"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -126141,7 +125502,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -126169,7 +125529,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -126196,7 +125555,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -126223,7 +125581,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -133688,7 +133045,6 @@
         "PHY-113"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -134394,11 +133750,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -134811,7 +134162,6 @@
         "PHY-126"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -134834,7 +134184,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -135024,7 +134373,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -135078,7 +134426,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136028,7 +135375,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136095,7 +135441,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136343,7 +135688,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136369,7 +135713,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136605,7 +135948,6 @@
         "PHY-062"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136643,7 +135985,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136669,7 +136010,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136695,7 +136035,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -136723,7 +136062,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -137165,7 +136503,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -137198,7 +136535,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -137291,7 +136627,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -137558,11 +136893,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -137776,7 +137106,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -138028,7 +137357,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -138925,7 +138253,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -141097,7 +140424,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -141125,7 +140451,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -141239,7 +140564,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N2"
       ],
       "tier": "A"
@@ -141392,7 +140716,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -141576,7 +140899,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -142136,7 +141458,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -142163,7 +141484,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -142190,7 +141510,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -142548,11 +141867,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -142580,7 +141894,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -142639,7 +141952,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -142666,7 +141978,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -142693,7 +142004,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -143237,11 +142547,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -143533,11 +142838,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -143608,7 +142908,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -143645,7 +142944,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -143803,11 +143101,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -144169,11 +143462,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -144356,7 +143644,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -144477,7 +143764,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -144854,7 +144140,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -144929,11 +144214,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -145031,7 +144311,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -145235,11 +144514,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -145465,7 +144739,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -145491,7 +144764,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -145518,7 +144790,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -145622,7 +144893,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -145997,7 +145267,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -146170,11 +145439,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -146466,7 +145730,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -146750,11 +146013,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -147292,11 +146550,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -147424,7 +146677,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -147799,11 +147051,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -148305,11 +147552,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -148380,7 +147622,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -148453,7 +147694,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -148520,7 +147760,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -148584,7 +147823,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -148701,11 +147939,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -148877,11 +148110,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -148977,11 +148205,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -149076,11 +148299,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -149303,11 +148521,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -149429,11 +148642,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -149743,11 +148951,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -150383,11 +149586,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -150560,11 +149758,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -150860,7 +150053,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -151053,11 +150245,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -151660,7 +150847,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -151733,7 +150919,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -152299,7 +151484,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -153096,11 +152280,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -153187,11 +152366,6 @@
         "PHY-163"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -153362,7 +152536,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -153390,7 +152563,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -153418,7 +152590,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -153446,7 +152617,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -154865,7 +154035,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -154891,7 +154060,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -154917,7 +154085,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -156772,7 +155939,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -160852,7 +160018,6 @@
         "PHY-113"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -161119,7 +160284,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -161972,7 +161136,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -162267,7 +161430,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -162361,7 +161523,6 @@
         "PHY-126"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -162384,7 +161545,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -162406,7 +161566,6 @@
         "PHY-126"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -162636,7 +161795,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -162789,7 +161947,6 @@
         "PHY-143"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -163364,7 +162521,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -163456,7 +162612,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -163676,7 +162831,6 @@
         "PHY-143"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -163704,7 +162858,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -164038,7 +163191,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -164070,11 +163222,6 @@
         "PHY-135"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -164102,7 +163249,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164169,7 +163315,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164557,7 +163702,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164582,7 +163726,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164604,7 +163747,6 @@
         "PHY-143"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164841,7 +163983,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164873,7 +164014,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164898,7 +164038,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164924,7 +164063,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -164952,7 +164090,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -165650,7 +164787,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -165683,7 +164819,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -165776,7 +164911,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -165806,7 +164940,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -166002,11 +165135,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -166220,7 +165348,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -166446,7 +165573,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -167115,7 +166241,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -167814,7 +166939,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -168707,7 +167831,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -170145,7 +169268,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -170230,7 +169352,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -170369,7 +169490,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -170401,7 +169521,6 @@
         "PHY-167"
       ],
       "core_indicator_codes": [
-        "N1",
         "N2"
       ],
       "tier": "A"
@@ -170554,7 +169673,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171285,7 +170403,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171367,7 +170484,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171393,7 +170509,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171420,7 +170535,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171778,11 +170892,6 @@
         "PHY-176"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -171871,7 +170980,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171899,7 +171007,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171926,7 +171033,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -171953,7 +171059,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -172601,7 +171706,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -172703,7 +171807,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -172726,7 +171829,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -172844,7 +171946,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -172870,7 +171971,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -172896,7 +171996,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173033,7 +172132,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173132,7 +172230,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173155,7 +172252,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173179,7 +172275,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173210,7 +172305,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173234,7 +172328,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173263,7 +172356,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173365,7 +172457,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173388,7 +172479,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173412,7 +172502,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173772,7 +172861,6 @@
         "PHY-152"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -173823,7 +172911,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -174646,11 +173733,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -174865,7 +173947,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -175044,7 +174125,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -175171,7 +174251,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -175201,7 +174280,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -175233,7 +174311,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -175262,7 +174339,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -175330,7 +174406,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -175810,7 +174885,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -176165,11 +175239,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -176314,11 +175383,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -176456,11 +175520,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P4"
       ],
       "tier": "A"
@@ -176856,7 +175915,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -177024,7 +176082,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -177091,7 +176148,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -177757,7 +176813,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -177899,7 +176954,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -178284,11 +177338,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -178461,11 +177510,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3",
         "S4"
       ],
@@ -178644,7 +177688,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -178956,11 +177999,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -179096,11 +178134,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -179141,7 +178174,6 @@
         "PHY-170"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -179952,7 +178984,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -180995,7 +180026,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -181067,11 +180097,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -181256,11 +180281,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -181419,11 +180439,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -182465,7 +181480,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -182608,7 +181622,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N2"
       ],
       "tier": "A"
@@ -182906,11 +181919,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -182936,7 +181944,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -183153,11 +182160,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -184155,7 +183157,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -184220,7 +183221,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -184285,7 +183285,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -184310,7 +183309,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -184406,7 +183404,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -184598,7 +183595,6 @@
         "PHY-171"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -184657,7 +183653,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -185433,11 +184428,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P4",
         "S2",
         "S4",
@@ -185471,7 +184461,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -185500,7 +184489,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -185595,7 +184583,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -185680,7 +184667,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -185708,7 +184694,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -185952,7 +184937,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -185983,7 +184967,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -186018,7 +185001,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -186216,7 +185198,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -186251,7 +185232,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -186309,11 +185289,6 @@
         "PHY-079"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -186435,7 +185410,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -186832,7 +185806,6 @@
         "BEH-190"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -186856,7 +185829,6 @@
         "BEH-190"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -186904,7 +185876,6 @@
         "BEH-190"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -187691,11 +186662,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -187744,7 +186710,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -187773,7 +186738,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -187799,7 +186763,6 @@
       "core_indicator_codes": [
         "C1",
         "C2",
-        "C3",
         "C4"
       ],
       "tier": "A"
@@ -187933,11 +186896,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P4"
       ],
       "tier": "A"
@@ -188066,11 +187024,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -188440,11 +187393,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P3"
       ],
       "tier": "A"
@@ -189501,7 +188449,6 @@
         "PHY-173"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -189817,7 +188764,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -190019,11 +188965,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "P4"
       ],
       "tier": "A"
@@ -190126,7 +189067,6 @@
         "PHY-150"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -191577,7 +190517,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N4",
         "N5"
       ],
@@ -191783,7 +190722,6 @@
         "BEH-043"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -191806,7 +190744,6 @@
         "PHY-153"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -192776,7 +191713,6 @@
         "PHY-174"
       ],
       "core_indicator_codes": [
-        "N1",
         "N3"
       ],
       "tier": "A"
@@ -193058,7 +191994,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -193090,7 +192025,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -193510,7 +192444,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -193690,11 +192623,6 @@
         "PHY-177"
       ],
       "core_indicator_codes": [
-        "G1",
-        "G2",
-        "G3",
-        "G4",
-        "G5",
         "S4",
         "S5"
       ],
@@ -193725,7 +192653,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -193935,7 +192862,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -193963,7 +192889,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
@@ -193991,7 +192916,6 @@
         "PHY-154"
       ],
       "core_indicator_codes": [
-        "C3",
         "C4",
         "C5"
       ],
