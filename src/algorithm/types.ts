@@ -148,6 +148,16 @@ export interface QualityTriad {
   R: number;
 }
 
+/** حکم Q/T/R روی کارت: در حالت kernel هر جزء بیپوشش null است (امتناع)، هرگز ۰ */
+export interface NullableQualityTriad {
+  Q: number | null;
+  T: number | null;
+  R: number | null;
+}
+
+/** منبع عدد Q/T/R و تیپ کارت: لایهٔ TS (legacy/shadow) یا هستهٔ محاسبات */
+export type QtrNumberSource = 'ts' | 'kernel';
+
 // ─── شکاف‌های زنجیره ────────────────────────────────────────
 export interface ChainGaps {
   G_CA: number;
@@ -161,8 +171,9 @@ export interface JusticeGap {
   indicatorCode: string;
   bestGroup: string;
   worstGroup: string;
-  gap: number;
-  verdict: 'equal' | 'unequal_but_good' | 'critical';
+  /** null = داده گروهی کافی نیست (کمتر از ۲ گروه) — هرگز ۰ جعل نمی‌شود */
+  gap: number | null;
+  verdict: 'equal' | 'unequal_but_good' | 'critical' | 'insufficient';
 }
 
 // ─── باند وضعیت ─────────────────────────────────────────────
@@ -176,13 +187,16 @@ export const BAND_CONFIG: Record<StatusBand, { min: number; max: number; color: 
 };
 
 // ─── تیپ تشخیصی ─────────────────────────────────────────────
-export type DiagnosticType = 'A' | 'B' | 'C' | 'D' | 'E';
+/** UNCLASSIFIED: ترکیب سطوح K-T-R که در جدول §۶ مشخصات تعریف نشده (۲۲ از ۲۷ ترکیب) — بدون fallback پنهان */
+export type DiagnosticType = 'A' | 'B' | 'C' | 'D' | 'E' | 'UNCLASSIFIED';
+export const DEFINED_DIAGNOSTIC_TYPES = ['A', 'B', 'C', 'D', 'E'] as const;
 export const DIAGNOSTIC_TYPES: Record<DiagnosticType, { interpretation: string; strategy: string }> = {
   A: { interpretation: 'کمبود پایه و توان حل مسئله', strategy: 'سرمایه‌گذاری پایه' },
   B: { interpretation: 'سرمایه محبوس', strategy: 'آزادسازی ظرفیت و رفع گلوگاه' },
   C: { interpretation: 'موفقیت شکننده', strategy: 'تثبیت و جلوگیری از فرسایش' },
   D: { interpretation: 'محله مولد، عادلانه و بازتولیدشونده', strategy: 'حفاظت، توسعه و انتقال تجربه' },
   E: { interpretation: 'مشکل محدود در یک حلقه', strategy: 'مداخله نقطه‌ای' },
+  UNCLASSIFIED: { interpretation: 'ترکیب K-T-R در جدول تیپ‌ها تعریف نشده است', strategy: 'راهبرد تیپ صادر نمی‌شود؛ تکمیل شواهد و بازبینی روش‌شناسی (پرسش Q-06)' },
 };
 
 // ─── امتیاز سرمایه ──────────────────────────────────────────
@@ -192,6 +206,8 @@ export interface CapitalScore {
   band: StatusBand;
   evidenceReliability: number;
   indicatorCount: number;
+  /** true = هیچ شاخص سنجیده‌ای ندارد؛ score=0 فقط جای‌نگهدار مسیر legacy است و نباید به‌عنوان «بحرانی» خوانده شود */
+  insufficient?: boolean;
 }
 
 // ─── پروفایل زنجیره ────────────────────────────────────────
@@ -257,10 +273,11 @@ export interface LeverPoint {
 
 // ─── روند Q/T/R نسبت به اجرای قبلی ──────────────────────────
 export interface QualityTriadTrend {
-  direction: 'up' | 'down' | 'stable' | 'first_run';
-  deltaQ: number;
-  deltaT: number;
-  deltaR: number;
+  /** not_comparable: اجرای قبلی هست ولی یکی از دو طرف Q/T/R بیعدد است */
+  direction: 'up' | 'down' | 'stable' | 'first_run' | 'not_comparable';
+  deltaQ: number | null;
+  deltaT: number | null;
+  deltaR: number | null;
   comparedToRunId?: string;
   comparedToDate?: string;
 }
@@ -319,7 +336,7 @@ export interface DecisionCard {
   neighborhoodName: string;
   assessmentDate: string;
   runId?: string;
-  qualityVerdict: QualityTriad;
+  qualityVerdict: NullableQualityTriad;
   diagnosticType: DiagnosticType;
   capitalScores: CapitalScore[];
   chainProfile: Record<CapitalKey, ChainStageScore[]>;
@@ -343,6 +360,10 @@ export interface DecisionCard {
   };
   finalStatement: string;
   satelliteEvidence?: SatelliteEvidenceBundle;
+  /** منبع اعداد qualityVerdict/diagnosticType (پیشفرض 'ts')؛ 'kernel' = بازنویسیشده با هستهٔ محاسبات */
+  qtrSource?: QtrNumberSource;
+  /** نسخههای هسته وقتی qtrSource='kernel' */
+  qtrVersions?: Record<string, string>;
 }
 
 // ─── چرخه آزمایش و ردیابی مداخله (اتصال سرور) ───────────────
@@ -353,7 +374,8 @@ export interface DecisionRunSummary {
   neighborhoodName: string;
   createdAt: string;
   status: RunStatus;
-  qualityVerdict: QualityTriad;
+  qtrSource?: QtrNumberSource;
+  qualityVerdict: NullableQualityTriad;
   diagnosticType: DiagnosticType;
   bottleneck: ProblemAddress;
   measuredIndicatorCount: number;

@@ -10,7 +10,7 @@ type GazetteerRow = [string, string, string, string, string, string, string, str
 const SERVER_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REGISTRY_PATH = path.resolve(SERVER_DIR, '..', 'neighborhood_typology', 'indicator_registry_419.csv');
 const DEFAULT_GAZETTEER_PATH = path.resolve(SERVER_DIR, '..', 'src', 'data', 'portals', 'divisions', 'gazetteer.json');
-const DEFAULT_PLACES_PATH = path.resolve(SERVER_DIR, '..', 'public', 'data', 'pbf', 'places.json');
+const DEFAULT_PLACES_PATH = path.resolve(process.env.ARA_PUBLIC_DATA_DIR || path.resolve(SERVER_DIR, '..', 'public', 'data'), 'pbf', 'places.json');
 const DEFAULT_ADMIN1_PATH = path.resolve(SERVER_DIR, '..', 'geojson', 'irn_admin1.geojson');
 const DEFAULT_ADMIN2_PATH = path.resolve(SERVER_DIR, '..', 'geojson', 'irn_admin2.geojson');
 const LOCAL_MAHALAT_DIR = path.resolve(SERVER_DIR, '..', 'mahalat');
@@ -187,22 +187,23 @@ function loadLocalNeighborhoods(): LocalNeighborhood[] {
         const centerLng = Number(properties.centroid_lon);
         if (!Number.isFinite(centerLat) || !Number.isFinite(centerLng)) continue;
         const hasAreaBoundary = geometry.type === 'Polygon' || geometry.type === 'MultiPolygon';
+        const derivedBoundary = properties.is_proxy === true || String(properties.boundary_tier ?? '') === 'derived';
         rows.push({
           candidate_id: candidateId,
           canonical_name: name,
           alternative_names: [String(properties.name_en ?? ''), String(properties.name_latin ?? '')].filter(Boolean),
           province: String(properties.province_fa ?? (cityKey === 'tehran' ? 'استان تهران' : 'استان البرز')),
-          province_id: cityKey === 'tehran' ? 'IR007' : 'IR030',
+          province_id: cityKey === 'tehran' ? 'IR007' : cityKey === 'karaj' ? 'IR030' : (properties.province_id ? String(properties.province_id) : undefined),
           city_or_county: city,
           settlement_type: 'urban',
           confidence: official ? 0.99 : 0.9,
-          source: official ? 'TEHRAN_MUNICIPAL_OFFICIAL' : hasAreaBoundary ? 'KARAJ_OSM_NEIGHBORHOODS' : 'KARAJ_LOCAL_NEIGHBORHOOD_POINT',
+          source: official ? 'TEHRAN_MUNICIPAL_OFFICIAL' : hasAreaBoundary ? 'OSM_NEIGHBORHOOD_POLYGON' : 'OSM_NEIGHBORHOOD_POINT',
           center: { lat: centerLat, lng: centerLng },
           boundary_available: hasAreaBoundary,
           boundary_geojson: hasAreaBoundary ? geometry : null,
-          boundary_quality: official ? 'authoritative' : hasAreaBoundary ? 'confirmed_osm' : undefined,
+          boundary_quality: official ? 'authoritative' : derivedBoundary ? 'provisional' : hasAreaBoundary ? 'confirmed_osm' : undefined,
           administrative_id: String(properties.within_municipal_code ?? properties.osm_id ?? ''),
-          match_reason: official ? 'مرز رسمی شهرداری تهران' : hasAreaBoundary ? 'مرز محله از داده مکانی کرج' : 'نقطه معتبر محله در داده مکانی کرج؛ فاقد Polygon',
+          match_reason: official ? 'مرز رسمی شهرداری تهران' : derivedBoundary ? 'مرز مشتق (پروکسی) محله؛ نیازمند تأیید مرز رسمی' : hasAreaBoundary ? 'مرز محله از داده مکانی محلی' : 'نقطه معتبر محله در داده مکانی محلی؛ فاقد Polygon',
           geometry,
           municipality_region: Number.isFinite(Number(properties.mantaqe)) ? Number(properties.mantaqe) : undefined,
           municipality_region_name: String(properties.mantaqe_name_fa ?? ''),
@@ -319,11 +320,21 @@ export function searchLocationCatalog(query: string, limit = 20): LocationSearch
   const placeQuery = queryParts[0] ?? normalizedQuery;
   const contextQueries = queryParts.slice(1);
   if (normalizedQuery.length < 2) return [];
+  const normalizedPlaceQuery = normalizePersianText(placeQuery);
+  // اگر عبارت جستجو نام یک شهر کوچک باشد، همهٔ محلات آن شهر را هم نمایش بده تا
+  // دادهٔ مکانی شهرهایی مثل خمین از طریق جستجوی نام شهر قابل کشف باشد.
+  const cityExpansion = (() => {
+    const cityRows = LOCAL_NEIGHBORHOODS.filter((row) => row.layer_type === 'neighborhood' && normalizePersianText(row.city_or_county) === normalizedPlaceQuery);
+    if (cityRows.length === 0 || cityRows.length > 40) return [];
+    if (contextQueries.length > 0 && !matchesLocationContext(contextQueries, cityRows[0].city_or_county, cityRows[0].province)) return [];
+    return cityRows.map((row) => ({ ...row, confidence: Math.max(row.confidence, 0.6), match_reason: `شهر ${row.city_or_county} · ${row.match_reason}` }));
+  })();
   const localRows = LOCAL_NEIGHBORHOODS.filter((row) => row.layer_type === 'neighborhood').flatMap((row) => {
     if (!matchesLocationContext(contextQueries, row.city_or_county, row.province)) return [];
     const match = searchScore(placeQuery, withoutSettlementPrefix(row.canonical_name), 'neighbourhood');
     return match ? [{ ...row, confidence: Math.min(0.99, Math.max(row.confidence, match.score)), match_reason: `${match.reason} · ${row.match_reason}` }] : [];
   });
+  const mergedLocalRows = [...localRows, ...cityExpansion.filter((row) => !localRows.some((existing) => existing.candidate_id === row.candidate_id))];
   const rows = PBF_PLACE_INDEX.flatMap((place) => {
     const match = searchScore(placeQuery, place.normalized, place.t ?? '');
     if (!match || !place.c) return [];
@@ -354,7 +365,7 @@ export function searchLocationCatalog(query: string, limit = 20): LocationSearch
       match_reason: match.reason,
     } satisfies LocationSearchResult];
   });
-  const unique = new Map([...localRows, ...rows].map((row) => [row.candidate_id, row]));
+  const unique = new Map([...mergedLocalRows, ...rows].map((row) => [row.candidate_id, row]));
   return [...unique.values()]
     .sort((a, b) => b.confidence - a.confidence || a.canonical_name.localeCompare(b.canonical_name, 'fa'))
     .slice(0, Math.max(1, Math.min(50, Math.trunc(limit))));
@@ -446,7 +457,7 @@ export function nearbyLocationCatalog(lat: number, lng: number, limit = 12): Loc
     .map(({ row, distance }, index) => ({
       ...row,
       confidence: Number(Math.max(0.72, Math.min(0.9, 0.9 - Math.sqrt(distance) * 4 - index * 0.01)).toFixed(2)),
-      match_reason: index === 0 ? 'نزدیک‌ترین نقطه معتبر محله در داده مکانی کرج؛ فاقد Polygon' : 'نقطه محله مجاور در داده مکانی کرج؛ فاقد Polygon',
+      match_reason: index === 0 ? 'نزدیک‌ترین نقطه معتبر محله در داده مکانی محلی؛ فاقد Polygon' : 'نقطه محله مجاور در داده مکانی محلی؛ فاقد Polygon',
     }));
   const nationalPlaces = PBF_PLACE_INDEX
     .map((place) => ({ place, distance: (Number(place.c?.[0]) - lng) ** 2 + (Number(place.c?.[1]) - lat) ** 2 }))

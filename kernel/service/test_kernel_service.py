@@ -82,8 +82,10 @@ def main():
     check("registries meta 200", st == 200)
     check("weight set W-v1 uncalibrated", r["registries"]["weight_set"]["version"] == "W-v1"
           and r["registries"]["weight_set"]["calibrated"] is False)
-    check("threshold set T-v1 uncalibrated", r["registries"]["threshold_set"]["version"] == "T-v1"
-          and r["registries"]["threshold_set"]["calibrated" ] is False)
+    check("threshold set TH-v2.1 uncalibrated (single source)",
+          r["registries"]["threshold_set"]["version"] == "TH-v2.1"
+          and r["registries"]["threshold_set"]["calibrated"] is False
+          and r["registries"]["threshold_set"]["source_file"] == "threshold_registry_v2.json")
 
     st, r = _req("GET", "/v1/registries/core_40")
     check("core_40 served", st == 200 and r["registry"] == "core_40")
@@ -223,6 +225,53 @@ def main():
     check("inline drilldown present", inl["drilldown_index"].get("VAL-TS-001") is not None)
     dd0 = inl["drilldown_index"]["VAL-TS-001"]
     check("inline drilldown cites source", dd0["source"]["source_name"] == "census 1395")
+
+
+    # ---- Q/T/R kernel engine (spec §5.3/§6/§7.4/§10/§13) ----
+    codes40 = sorted(_req("GET", "/v1/qtr/role-map")[1]["role_map"]["indicator_roles"])
+    check("role map served with 40 indicators", len(codes40) == 40)
+    st, h2 = _req("GET", "/v1/health")
+    check("health reports qtr_version", str(h2["engine"].get("qtr_version", "")).startswith("QTR-v"))
+    full = [{"indicator_code": c, "value": 90, "status": "OBSERVED"} for c in codes40]
+    st, qa = _req("POST", "/v1/qtr/assess", {"measurements": full})
+    check("qtr/assess 200", st == 200, qa.get("error"))
+    check("qtr/assess K,Q,T,R separate and OBSERVED",
+          all(qa[k]["status"] == "OBSERVED" and qa[k]["value"] == 90.0 for k in "KQTR"))
+    check("qtr/assess type D for all-high fixture", qa["ktr_type"]["value"] == "D")
+    roles = _req("GET", "/v1/qtr/role-map")[1]["role_map"]["indicator_roles"]
+    tr = [{"indicator_code": c, "value": 30 if roles[c] in ("conversion", "reproduction") else 95, "status": "OBSERVED"}
+          for c in codes40 if c != "G4"]
+    st, qb = _req("POST", "/v1/qtr/assess", {"measurements": tr})
+    check("qtr/assess K partial without G4 (ESTIMATED) and type B",
+          qb["K"]["status"] == "ESTIMATED" and qb["K"]["value"] == 95.0 and qb["ktr_type"]["value"] == "B", qb.get("K"))
+    open_only = [{"indicator_code": c, "value": 70, "status": "OBSERVED"} for c in ("P4", "P5", "N1", "N3", "R1")]
+    st, qo = _req("POST", "/v1/qtr/assess", {"measurements": open_only})
+    check("open-data only → Q/T/R and type abstain (no number)",
+          st == 200 and all(qo[k]["value"] is None for k in "QTR") and qo["ktr_type"]["value"] is None)
+    st, qe = _req("POST", "/v1/qtr/assess", {"measurements": full, "groups": {"P4": {"زنان": 60}}})
+    check("equity with one group → no verdict", qe["equity"]["P4"]["value"] is None)
+    st, qx = _req("POST", "/v1/qtr/assess", {"measurements": [{"indicator_code": "P4", "value": 140, "status": "OBSERVED"}]})
+    check("value outside 0..100 rejected (INVALID_INPUT)", st == 400 and qx["error"]["code"] == "INVALID_INPUT")
+    st, qm = _req("POST", "/v1/qtr/assess", {"measurements": [{"indicator_code": "P4", "value": 0, "status": "MISSING"}]})
+    check("MISSING with a number → number dropped, never 0", st == 200 and qm["Q"]["value"] is None)
+    st, qal = _req("POST", "/v1/qtr/assess", {"measurements": full,
+                                              "safeguard_inputs": {"si": {"before": 100, "retained": 80}},
+                                              "problem_series": [["1401", 10, 8], ["1402", 14, 9]]})
+    check("qtr/assess emits SI_STOP and PROBLEM_IMBALANCE alerts",
+          st == 200 and {"SI_STOP", "PROBLEM_IMBALANCE"} <= {x["code"] for x in qal.get("alerts", [])})
+    st, qp = _req("POST", "/v1/qtr/priority", {"severity": 1.5, "population": 0.5, "leverage": 0.5, "feasibility": 0.5, "equity": 0.5})
+    check("priority outside [0,1] → INVALID", st == 200 and qp["status"] == "INVALID")
+    st, nh = _req("POST", "/v1/qtr/no-harm", {"interventions": [{"id": "x", "has_baseline": False}, {"id": "y"}]})
+    check("no-harm: no baseline → REJECT; unknown → REVIEW",
+          st == 200 and [r["status"] for r in nh["results"]] == ["REJECT", "REVIEW"])
+    st, nh2 = _req("POST", "/v1/qtr/no-harm", {"interventions": [{"id": "IV-P-ACCESS-USE", "si_observed": 0.8}]})
+    check("no-harm: observed SI 0.8 of the same intervention → REJECT", st == 200 and nh2["results"][0]["status"] == "REJECT")
+    st, pv = _req("POST", "/v1/qtr/profile/validate", {"profile": {}})
+    check("empty intervention profile → 0/10 parts", st == 200 and pv["n_complete"] == 0)
+    st, sb = _req("POST", "/v1/qtr/stability", {
+        "fixed": [m for m in full if roles[m["indicator_code"]] != "conversion"],
+        "samples": {c: [20, 24, 22] for c in codes40 if roles[c] == "conversion"}, "replicates": 100, "seed": 5})
+    check("stability bootstrap served (seeded, deterministic)", st == 200 and sb["bootstrap"]["replicates"] == 100)
 
     print(f"\nKERNEL SERVICE TESTS: {passed}/{passed + failed} passed")
     return 0 if failed == 0 else 1

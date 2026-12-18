@@ -5,6 +5,10 @@ import type { DecisionCard } from './types';
 import { CAPITAL_FA, CHAIN_FA, BAND_CONFIG } from './types';
 import { scoreToBand } from './statusBands';
 
+/** امتیاز بی‌عدد (امتناع kernel) هرگز به ۰ یا باند «بحرانی» تبدیل نمی‌شود */
+const fmtScore = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(1) : '—');
+const bandOf = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? BAND_CONFIG[scoreToBand(v)].label : 'صادر نشد');
+
 /**
  * تولید محتوای گزارش متنی از کارت تصمیم
  */
@@ -21,12 +25,9 @@ export function generateReportText(card: DecisionCard): string {
 
   // Q T R
   lines.push('┌─ سه‌گانه کیفیت ─────────────────────────────┐');
-  const qBand = BAND_CONFIG[scoreToBand(card.qualityVerdict.Q)];
-  const tBand = BAND_CONFIG[scoreToBand(card.qualityVerdict.T)];
-  const rBand = BAND_CONFIG[scoreToBand(card.qualityVerdict.R)];
-  lines.push(`│  Q (کیفیت محقق‌شده):  ${card.qualityVerdict.Q.toFixed(1).padStart(5)}  ${qBand.label}`);
-  lines.push(`│  T (توان تبدیل):      ${card.qualityVerdict.T.toFixed(1).padStart(5)}  ${tBand.label}`);
-  lines.push(`│  R (توان بازتولید):    ${card.qualityVerdict.R.toFixed(1).padStart(5)}  ${rBand.label}`);
+  lines.push(`│  Q (کیفیت محقق‌شده):  ${fmtScore(card.qualityVerdict.Q).padStart(5)}  ${bandOf(card.qualityVerdict.Q)}`);
+  lines.push(`│  T (توان تبدیل):      ${fmtScore(card.qualityVerdict.T).padStart(5)}  ${bandOf(card.qualityVerdict.T)}`);
+  lines.push(`│  R (توان بازتولید):    ${fmtScore(card.qualityVerdict.R).padStart(5)}  ${bandOf(card.qualityVerdict.R)}`);
   lines.push('└──────────────────────────────────────────────┘');
   lines.push('');
 
@@ -116,9 +117,9 @@ export function generateReportJSON(card: DecisionCard): Record<string, unknown> 
       Q: card.qualityVerdict.Q,
       T: card.qualityVerdict.T,
       R: card.qualityVerdict.R,
-      QBand: BAND_CONFIG[scoreToBand(card.qualityVerdict.Q)].label,
-      TBand: BAND_CONFIG[scoreToBand(card.qualityVerdict.T)].label,
-      RBand: BAND_CONFIG[scoreToBand(card.qualityVerdict.R)].label,
+      QBand: bandOf(card.qualityVerdict.Q),
+      TBand: bandOf(card.qualityVerdict.T),
+      RBand: bandOf(card.qualityVerdict.R),
     },
     diagnosticType: card.diagnosticType,
     capitalScores: card.capitalScores.map(cs => ({

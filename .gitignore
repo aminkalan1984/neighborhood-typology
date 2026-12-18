@@ -26,6 +26,9 @@ kombai-files/
 # ─── محیط و اسرار ─────────────────────────────────────────
 .env*
 !.env.example
+# فایل محیطی workspace فقط برای پیکربندی عمومی نقش (ARA_ANON_ROLE) استفاده می‌شود
+# و عمداً در مخزن ثبت می‌شود؛ کلیدهای محرمانه باید در Settings → Environment بمانند.
+!.env.local
 
 # ─── سیستم‌عامل و ابزارها ──────────────────────────────────
 .DS_Store
@@ -41,3 +44,13 @@ Thumbs.db
 # ─── فایل‌های خروجی یکپارچه‌سازی اسناد (نسخه‌های تکراری با شماره) ──
 *(*).md
 *(*).txt
+
+# python venv used for kernel tests (shapely/rasterio)
+.venv-py/
+# python venv و دادهٔ اجرای موتور تحلیلی رصدخانه (بازسازی: scripts/run_mahalat_engine.sh)
+.venv-mahalat/
+services/mahalat-engine/data/
+
+# باندل و دادهٔ تولیدشدهٔ انتشار Sites (بازسازی: node scripts/build_sites_analysis_data.mjs && node scripts/build_sites_worker.mjs)
+deploy/sites/analysis-data.json
+deploy/sites/worker.bundle.js

@@ -14,6 +14,8 @@ import type {
   KernelRunResult, KernelBoundary, KernelError,
 } from './kernelTypes';
 import { normalizeKernelError } from './kernelTypes';
+import type { KernelQtrAssess, KernelQtrAssessRequest, KernelNoHarmInput, KernelNoHarmResult } from './kernelQtrTypes';
+import { serverDataDir } from './paths';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KROOT = path.resolve(__dirname, '..', 'kernel');
@@ -83,9 +85,16 @@ export async function ensureKernelService(): Promise<void> {
     // UTF-8 console + unbuffered output for reliable logs on Windows
     child = spawn(python, ['-X', 'utf8', '-u', SERVICE_SCRIPT], {
       cwd: KROOT,
-      env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1', KERNEL_SERVICE_PORT: String(PORT) },
+      env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1', KERNEL_SERVICE_PORT: String(PORT), ARA_SERVER_DATA_DIR: serverDataDir() },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
+    // فرزند یتیم (پس از خروج والد) پورت را نگه می‌دارد ولی به‌خاطر لولهٔ خروجی شکسته پاسخ نمی‌دهد؛ با خروج والد خاتمه‌اش می‌دهیم
+    const spawned = child;
+    process.once('exit', () => { try { spawned.kill('SIGTERM'); } catch { /* already dead */ } });
+    // فرزند و لوله‌هایش نباید فرایند Node را زنده نگه دارند (تست‌ها/اسکریپت‌ها بدون stopKernelService هم خارج شوند)
+    spawned.unref();
+    (spawned.stdout as unknown as { unref?: () => void } | null)?.unref?.();
+    (spawned.stderr as unknown as { unref?: () => void } | null)?.unref?.();
     child.stdout?.on('data', (d: Buffer) => console.log('[kernel-svc]', d.toString().trim()));
     child.stderr?.on('data', (d: Buffer) => console.log('[kernel-svc]', d.toString().trim()));
     // بدون این هندلر، خطای راه‌اندازی (مثل نبود مفسر) به‌صورت رویداد error
@@ -145,15 +154,25 @@ export interface KernelClient {
   boundary(neighborhoodId: string): Promise<KernelBoundary>;
   registries(): Promise<Record<string, unknown>>;
   drilldown(runId: string, valueId: string): Promise<{ status: number; payload: unknown }>;
-  // ---- canonical Decision Support API (§63) — thin pass-through, no computation
-  decisionSupportRegistries(): Promise<Record<string, unknown>>;
-  decisionSupportSources(): Promise<Record<string, unknown>>;
-  decisionSupportObservations(req: { observations: unknown[] }): Promise<Record<string, unknown>>;
-  decisionSupportRun(req: Record<string, unknown>): Promise<Record<string, unknown>>;
-  decisionSupportRunById(runId: string): Promise<Record<string, unknown>>;
-  decisionSupportRunSection(runId: string, section: string): Promise<Record<string, unknown>>;
-  decisionSupportDrilldown(runId: string, observationId: string): Promise<Record<string, unknown>>;
-  decisionSupportBoundary(neighborhoodId: string): Promise<Record<string, unknown>>;
+  /** zonal stats روی رستر ثبت‌شده (worldpop, ndvi, dem, jrc_flood, ...) */
+  zonalStats(req: { raster_id: string; geometry: unknown; cell_centers?: Array<[number, number]>; cell_size_m?: number; threshold?: number; city?: string; class_groups?: Record<string, number[]> }): Promise<{ status: number; payload: { result?: ZonalResult; error?: { code: string; message: string } } }>;
+  /** ثبت نسخهٔ مرز با provenance (append-only) */
+  registerBoundary(neighborhoodId: string, body: Record<string, unknown>): Promise<{ status: number; payload: unknown }>;
+  /** K/Q/T/R جدا، تیپ K-T-R، باندها، زنجیره، عدالت و SI/GI/IRI — kernel تنها منبع عدد */
+  qtrAssess(req: KernelQtrAssessRequest): Promise<KernelQtrAssess>;
+  /** پنج فیلتر عدم‌مداخله (§۹.۴)؛ ورودی نامعلوم = REVIEW */
+  qtrNoHarm(interventions: KernelNoHarmInput[]): Promise<KernelNoHarmResult[]>;
+  /** نقشهٔ نقش نسخه‌دار شاخص‌ها */
+  qtrRoleMap(): Promise<{ role_map: Record<string, unknown>; versions: Record<string, string> }>;
+  /** آزمون‌های پایداری (بوت‌استرپ/آستانه/leave-one-out/حساسیت L/U) */
+  qtrStability(body: Record<string, unknown>): Promise<{ status: number; payload: Record<string, unknown> }>;
+}
+
+export interface ZonalResult {
+  raster_id: string; file: string; count: number; inside_pixels: number; valid_fraction: number;
+  sum: number | null; mean: number | null; min: number | null; max: number | null; pixel_area_m2: number;
+  share_ge_threshold?: number; cells?: number[];
+  cell_share_ge_threshold?: Array<number | null>; class_fractions?: Record<string, number>; cell_class_fractions?: Array<Record<string, number> | null>;
 }
 
 export const kernelClient: KernelClient = {
@@ -192,66 +211,40 @@ export const kernelClient: KernelClient = {
     return fetchJson<unknown>('GET', `/v1/calculation-runs/${encodeURIComponent(runId)}/drilldown/${encodeURIComponent(valueId)}`);
   },
 
-  // ---- canonical Decision Support API (§63) --------------------------------
-  // Each method forwards to the kernel service and surfaces a kernel error as
-  // an HTTP-shaped error. No number is created, adjusted or substituted here.
-  async decisionSupportRegistries() {
+  async zonalStats(req) {
     await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>('GET', '/v1/decision-support/registries');
-    if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
+    return fetchJson<{ result?: ZonalResult; error?: { code: string; message: string } }>('POST', '/v1/gis/zonal-stats', req);
   },
 
-  async decisionSupportSources() {
+  async registerBoundary(neighborhoodId, body) {
     await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>('GET', '/v1/decision-support/sources');
-    if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
+    return fetchJson<unknown>('POST', `/v1/gis/boundaries/${encodeURIComponent(neighborhoodId)}`, body);
   },
 
-  async decisionSupportObservations(req) {
+  async qtrAssess(req) {
     await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>('POST', '/v1/decision-support/observations', req);
+    const { status, payload } = await fetchJson<KernelQtrAssess | KernelError>('POST', '/v1/qtr/assess', req);
     if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
+    return payload as KernelQtrAssess;
   },
 
-  async decisionSupportRun(req) {
+  async qtrNoHarm(interventions) {
     await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>('POST', '/v1/decision-support/runs', req);
+    const { status, payload } = await fetchJson<{ results: KernelNoHarmResult[] } | KernelError>('POST', '/v1/qtr/no-harm', { interventions });
     if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
+    return (payload as { results: KernelNoHarmResult[] }).results;
   },
 
-  async decisionSupportRunById(runId) {
+  async qtrRoleMap() {
     await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>('GET', `/v1/decision-support/runs/${encodeURIComponent(runId)}`);
+    const { status, payload } = await fetchJson<{ role_map: Record<string, unknown>; versions: Record<string, string> } | KernelError>('GET', '/v1/qtr/role-map');
     if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
+    return payload as { role_map: Record<string, unknown>; versions: Record<string, string> };
   },
 
-  async decisionSupportRunSection(runId, section) {
+  async qtrStability(body) {
     await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>(
-      'GET', `/v1/decision-support/runs/${encodeURIComponent(runId)}/${encodeURIComponent(section)}`);
-    if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
-  },
-
-  async decisionSupportDrilldown(runId, observationId) {
-    await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>(
-      'GET', `/v1/decision-support/runs/${encodeURIComponent(runId)}/drilldown/${encodeURIComponent(observationId)}`);
-    if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
-  },
-
-  async decisionSupportBoundary(neighborhoodId) {
-    await ensureKernelService();
-    const { status, payload } = await fetchJson<Record<string, unknown>>(
-      'GET', `/v1/decision-support/neighborhoods/${encodeURIComponent(neighborhoodId)}/boundary`);
-    if (status !== 200) throw kernelErrorToHttp(status, payload);
-    return payload;
+    return fetchJson<Record<string, unknown>>('POST', '/v1/qtr/stability', body);
   },
 };
 

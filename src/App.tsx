@@ -27,8 +27,10 @@ const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
 const ScenarioBuilderPage = lazy(() => import('./components/ScenarioBuilderPage'));
 const ProjectPrioritizationEnginePage = lazy(() => import('./components/ProjectPrioritizationEnginePage'));
 const NeighborhoodTypologyPage = lazy(() => import('./components/NeighborhoodTypologyPage'));
+const NeighborhoodObservatoryPage = lazy(() => import('./components/NeighborhoodObservatoryPage'));
 const DecisionSupportPage = lazy(() => import('./components/DecisionSupportPage'));
 const KernelCorePage = lazy(() => import('./components/KernelCorePage'));
+const AgenticFrameworkPage = lazy(() => import('./components/AgenticFrameworkPage'));
 
 function PageFallback() {
   return (
@@ -380,10 +382,26 @@ export default function App() {
               </div>
             )}
 
+            {currentTab === 'neighborhood-observatory' && (
+              <div id="tab-neighborhood-observatory" className="w-full h-[calc(100vh-9rem)] min-h-[620px] animate-fade-in">
+                <Suspense fallback={<PageFallback />}>
+                  <NeighborhoodObservatoryPage />
+                </Suspense>
+              </div>
+            )}
+
             {currentTab === 'decision-support' && (
               <div id="tab-decision-support" className="w-full animate-fade-in">
                 <Suspense fallback={<PageFallback />}>
                   <DecisionSupportPage />
+                </Suspense>
+              </div>
+            )}
+
+            {currentTab === 'agentic-framework' && (
+              <div id="tab-agentic-framework" className="w-full animate-fade-in">
+                <Suspense fallback={<PageFallback />}>
+                  <AgenticFrameworkPage />
                 </Suspense>
               </div>
             )}

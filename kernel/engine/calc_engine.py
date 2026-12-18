@@ -13,19 +13,70 @@ METHODOLOGY_VERSION = "algo.txt-2026"
 def _clip(x, lo, hi):
     return max(lo, min(hi, x))
 
+# منبع یگانهٔ آستانه: همان فایلی که لایهٔ TS می‌خواند. رجیستری v1 حذف شده است.
+THRESHOLD_FILE = "threshold_registry_v2.json"
+KERNEL_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _lu_from_normative(v2):
+    """نگاشت normative (critical→L، target→U، جهت از مقایسهٔ آن دو) به شکل داخلی L/U."""
+    calibrated = bool(v2.get("calibrated"))
+    lu = {}
+    for code, spec in (v2.get("normative") or {}).items():
+        L, U = spec.get("critical"), spec.get("target")
+        lu[code] = {
+            "L": L, "U": U, "unit": spec.get("unit"), "basis": spec.get("basis"),
+            "direction": spec.get("direction") or (
+                "inverse" if (L is not None and U is not None and L > U) else "positive"),
+            "lu_status": "CALIBRATED" if calibrated else "PENDING_VALIDATION",
+        }
+    return lu
+
+
+def load_thresholds(registries_dir, data_version=None):
+    """آستانه‌ها را فقط از threshold_registry_v2.json می‌خواند.
+
+    استثنای صریح و تنها استثنا: اجرای روی artifactهای pilot. فایل v2 در بخش
+    pilotCompatibility یک جدول قفل‌شده (پایلوت) معرفی می‌کند که همان محتوای T-v1 است؛
+    برای همان data_versionها همان جدول خوانده می‌شود تا اثر انگشت pilot بایت‌یکسان بماند.
+    هر اجرای جدید (data_version دیگر) از خود v2 می‌خواند. جدول قفل‌شده منبع کالیبراسیون نیست.
+    """
+    path_v2 = os.path.join(registries_dir, THRESHOLD_FILE)
+    if not os.path.exists(path_v2):
+        raise FileNotFoundError(f"threshold registry not found: {path_v2}")
+    v2 = json.load(open(path_v2, encoding="utf-8"))
+    pc = v2.get("pilotCompatibility") or {}
+    if data_version and data_version in (pc.get("appliesTo") or []):
+        pinned_rel = pc.get("pinnedRegistry")
+        pinned = os.path.join(KERNEL_ROOT, pinned_rel) if pinned_rel else None
+        if pinned and os.path.exists(pinned):
+            return json.load(open(pinned, encoding="utf-8"))
+    return {
+        "version": v2.get("version"),
+        "calibrated": bool(v2.get("calibrated")),
+        "status": v2.get("status") or ("CALIBRATED" if v2.get("calibrated") else "UNCALIBRATED"),
+        "status_bands": v2.get("status_bands") or [],
+        "indicator_LU": _lu_from_normative(v2),
+        "source_registry": THRESHOLD_FILE,
+        "minReferenceN": v2.get("minReferenceN"),
+        "winsorize": v2.get("winsorize"),
+    }
+
+
 class Engine:
-    def __init__(self, registries_dir):
+    def __init__(self, registries_dir, data_version=None):
         self.dir = registries_dir
         self.weights = json.load(open(os.path.join(registries_dir,"weight_registry_v1.json"),encoding="utf-8"))
-        self.thresholds = json.load(open(os.path.join(registries_dir,"threshold_registry_v1.json"),encoding="utf-8"))
+        self.thresholds = load_thresholds(registries_dir, data_version)
         self.min_coverage = 0.5  # registry-defined; below -> INSUFFICIENT_COVERAGE
         self.versions = {"weight_set":self.weights["version"],"threshold_set":self.thresholds["version"],
                          "calculation_version":CALC_VERSION,"methodology_version":METHODOLOGY_VERSION}
 
     def direction_of(self, text):
         t = str(text or "")
-        if "معکوس" in t: return "inverse"
-        if "آستانه" in t or "بهینه" in t: return "threshold"
+        low = t.strip().lower()
+        if "معکوس" in t or low.startswith("inverse"): return "inverse"
+        if "آستانه" in t or "بهینه" in t or low.startswith("threshold"): return "threshold"
         return "positive"
 
     def standardize(self, indicator_code, x, status="OBSERVED", use_percentile=False, percentile=None):

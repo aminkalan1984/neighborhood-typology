@@ -22,7 +22,9 @@ import {
   Boxes,
   Search,
   CornerDownLeft,
-  Brain
+  Brain,
+  Bot,
+  Telescope
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -32,6 +34,20 @@ interface SidebarProps {
   setIsPremium: (isPremium: boolean) => void;
 }
 
+// شناسهٔ بخش‌هایی که از منوی اصلی برداشته شده‌اند.
+// توجه: صفحه‌ها، مسیرها و کارکردِ این بخش‌ها حذف نشده‌اند؛ فقط ورودی منو ندارند.
+const HIDDEN_MENU_IDS = new Set([
+  'scenario-builder',   // سناریوساز
+  'agentic-framework',  // فریمورک ایجنتیک
+  'kernel-core',        // هستهٔ محاسبات
+  'ppe-engine',         // موتور اولویت‌بندی پروژه‌ها
+  'portfolio',          // سبد سیاست و پروژه
+  'regional-planning',  // برنامه‌ریزی منطقه‌ای
+  'analytics',          // آمار و شبیه‌سازی کلان
+  'transactions',       // مدیریت مالی — سندهای تخصیص بودجه
+  'wallet',             // مدیریت مالی — خزانهٔ متمرکز سرزمینی
+]);
+
 // Navigation categories structured logically into 3 sections (static, module-level)
 const menuCategories = [
   {
@@ -40,7 +56,9 @@ const menuCategories = [
       { id: 'dashboard', label: 'اتاق وضعیت ملی', icon: LayoutGrid },
       { id: 'scenario-builder', label: 'سناریوساز', icon: Cpu },
       { id: 'neighborhood-typology', label: 'گونه‌شناسی محلات', icon: Layers },
+      { id: 'neighborhood-observatory', label: 'رصدخانه محلات', icon: Telescope },
       { id: 'decision-support', label: 'تصمیم‌یار جامع محله', icon: Brain },
+      { id: 'agentic-framework', label: 'فریمورک ایجنتیک (عامل‌ها)', icon: Bot },
       { id: 'kernel-core', label: 'هستهٔ محاسبات (kernel)', icon: Boxes },
       { id: 'ppe-engine', label: 'موتور اولویت‌بندی پروژه‌ها', icon: Zap },
       { id: 'portfolio', label: 'سبد سیاست و پروژه', icon: Briefcase },
@@ -63,7 +81,10 @@ const menuCategories = [
       { id: 'settings', label: 'تنظیمات امنیت سیستم', icon: Settings },
     ]
   }
-];
+]
+  // بخش‌های پنهان حذف می‌شوند و دسته‌ای که همهٔ آیتم‌هایش پنهان است کنار می‌رود (مثل «مدیریت مالی»)
+  .map((category) => ({ ...category, items: category.items.filter((item) => !HIDDEN_MENU_IDS.has(item.id)) }))
+  .filter((category) => category.items.length > 0);
 
 export default function Sidebar({ currentTab, setCurrentTab, isPremium, setIsPremium }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
@@ -242,7 +263,7 @@ export default function Sidebar({ currentTab, setCurrentTab, isPremium, setIsPre
             </div>
           ) : (
             visibleCategories.map((category, catIndex) => (
-              <div key={catIndex} className={`flex flex-col gap-1.5 ${catIndex === 2 ? 'border-t border-line dark:border-wall-700 pt-3' : ''}`}>
+              <div key={catIndex} className={`flex flex-col gap-1.5 ${catIndex === visibleCategories.length - 1 && catIndex > 0 ? 'border-t border-line dark:border-wall-700 pt-3' : ''}`}>
                 
                 {/* Category Header (Hidden if collapsed) */}
                 {!isCollapsed ? (

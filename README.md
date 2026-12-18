@@ -1,12 +1,3 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
-
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/f10591a0-9368-4a5b-8091-fdf5c8b51f2a
 
 ## Run Locally
 
@@ -15,9 +6,46 @@ View your app in AI Studio: https://ai.studio/apps/f10591a0-9368-4a5b-8091-fdf5c
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. (اختیاری) برای پاسخ‌های متنی دستیار، `ARA_ANTHROPIC_*` را در `.env` بگذارید — کلید فقط در محیط سرور می‌ماند، نه در مخزن.
+   مدل زبانی فقط متن توضیحی می‌نویسد؛ **هیچ عددی از مدل وارد شاخص‌ها نمی‌شود** (کانال‌های شواهد در `server/evidence/types.ts` بسته‌اند).
 3. Run the app:
    `npm run dev`
+
+## دو محصول روی یک هسته (ARA-NB-3.0)
+
+| محصول | ورودی | خروجی | دروازه |
+|---|---|---|---|
+| **OPEN-CORE** | فقط دادهٔ باز اینترنتی | پروفایل دسترسی/محیط، ماتریس ۳×۳، فهرست «مشاهده‌ناپذیر» | `server/evidence/openCoreGate.ts` |
+| **FULL-CARD** | دادهٔ باز + قرارداد + پیمایش + ممیز | کارت ۸ سرمایه، تیپ، حکم عدالت، زنجیرهٔ علّی | `server/evidence/publicationGate.ts` |
+
+دروازهٔ کارت کامل عمداً سخت است و در نبود دادهٔ میدانی INSUFFICIENT می‌دهد؛ نرم‌کردن آن مجاز نیست.
+برای همان محله، محصول باز می‌تواند خروجی معتبر و کم‌ادعاتر بدهد:
+`POST /api/decision-support/neighborhoods/analyze {"name":"…","mode":"open_core"}`.
+
+قواعد صداقت که با تست قفل شده‌اند (`npm run test:methodology`): نبود POI در نقشهٔ ناقص ≠ صفر خدمت؛
+مرز بافری نقطه‌ای برای شاخص سرانه/تراکم پذیرفته نیست؛ توزیع مرجع با n<۵۰ امتیاز صدکی نمی‌دهد؛
+دادهٔ درشت‌تر از مرز (مثلاً مدل ۱۱ کیلومتری هوا) تناسب مکانی صفر می‌گیرد؛ کانال باز حق پرکردن شاخص پیمایشی را ندارد.
+
+## تحلیل فقط با نام محله (ARA-NB-2.0)
+
+`POST /api/decision-support/neighborhoods/analyze` با `{"name":"یوسف آباد"}` — مرز رسمی نسخه‌دار، شواهد مستند با منبع/تاریخ/پایایی،
+دروازهٔ انتشار و امتناع صریح در نبود داده. راهنمای کامل: [docs/NEIGHBORHOOD_PIPELINE_FA.md](docs/NEIGHBORHOOD_PIPELINE_FA.md).
+
+## هستهٔ Q/T/R و گونه‌بندی K-T-R (طرح نسخهٔ ۷)
+
+اعداد Q، T، R، K و تیپ K-T-R از `kernel/engine/qtr_typology.py` می‌آیند (نقش‌محور، نسخه‌دار، بدون شبکه/LLM).
+لایهٔ TS دیگر برای ترکیب تعریف‌نشده تیپ جعل نمی‌کند (`UNCLASSIFIED`) و برای دادهٔ گروهی ناکافی شکاف صفر نمی‌سازد.
+
+```
+ARA_QTR_SOURCE=shadow   # پیش‌فرض: kernel موازی + متریک اختلاف؛ kernel = فقط kernel؛ legacy = بدون kernel
+POST /v1/qtr/assess     # سرویس kernel (پورت 4105) — K/Q/T/R جدا، تیپ، زنجیره، عدالت، SI/GI/IRI
+npm run kernel:test:qtr && npm run test:qtr
+npm run qtr:shadow-report                       # مقایسهٔ تیپ TS و kernel پیش از تغییر حالت به kernel
+```
+
+دادهٔ SI/GI/IRI، یادگیری S-I-F-A-M و D(t) از برگهٔ «پایش ایمنی و یادگیری» (یا `POST /api/decision-support/qtr-monitoring/:id/records`) وارد میشود.
+
+راهنمای کامل، جدول تصمیم‌ها (Q-01…Q-14) و وضعیت گام‌های نقشهٔ راه: [`docs/QTR_KERNEL_INTEGRATION_FA.md`](docs/QTR_KERNEL_INTEGRATION_FA.md).
 
 ## API and production
 
@@ -101,3 +129,8 @@ Every worker result carries the following pre-ML checks:
 | Temporal anomaly | robust median/MAD series has no outlier | anomaly is a review warning; fewer than five observations is not applicable |
 
 Run the complete offline gate with `npm run ci:satellite`. It runs TypeScript contracts, synthetic Rasterio QA/AOI/grid fixtures, COG validation, and writes `artifacts/satellite-validation-report.json`; the GitHub workflow uploads that report for every satellite-related change. No provider network access is required by CI.
+
+## Cloudflare Pages
+
+Dependency installation uses npm and `package-lock.json`; do not commit a second Bun lockfile.
+See [راهنمای استقرار Cloudflare Pages](docs/CLOUDFLARE_PAGES_FA.md) for build settings and the separate API requirement.

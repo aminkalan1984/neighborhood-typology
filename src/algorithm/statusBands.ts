@@ -18,8 +18,10 @@ export function bandLabel(band: StatusBand): string {
 }
 
 /**
- * الگوریتم تصمیم درختی تیپ تشخیصی K-T-R
- * Q → K → T → R → عدالت → روند
+ * تیپ تشخیصی K-T-R (جدول §۶ مشخصات) — فقط پنج الگوی تعریف‌شده.
+ * ترکیب تعریف‌نشده → 'UNCLASSIFIED' (پیش‌تر بی‌صدا به A یا B برمی‌گشت؛ آن fallback در مشخصات نیست).
+ * پارامتر q فقط برای سازگاری امضا نگه داشته شده و در تصمیم نقشی ندارد.
+ * مرجع عددی: kernel/engine/qtr_typology.py::QTREngine.ktr_type (همین قاعده، با بررسی پوشش)
  */
 export function diagnoseType(
   q: number,
@@ -27,6 +29,7 @@ export function diagnoseType(
   r: number,
   k: number,
 ): DiagnosticType {
+  void q;
   const high = (v: number) => v >= 60;
   const low = (v: number) => v < 40;
   const medium = (v: number) => v >= 40 && v < 60;
@@ -37,9 +40,7 @@ export function diagnoseType(
   if (high(k) && high(t) && high(r)) return 'D';
   if (high(k) && medium(t) && high(r)) return 'E';
 
-  // fallback
-  if (low(q)) return 'A';
-  return 'B';
+  return 'UNCLASSIFIED';
 }
 
 export function getDiagnosticInterpretation(type: DiagnosticType): string {

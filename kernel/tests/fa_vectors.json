@@ -1,0 +1,106 @@
+{
+ "version": "FA-VEC-v1",
+ "source": "expected values computed by running server/neighborhood/text.ts normalizeFa/matchKey (same regex chain)",
+ "vectors": [
+  {
+   "input": "يوسف آباد",
+   "normalize_fa": "یوسف اباد",
+   "match_key": "یوسفاباد"
+  },
+  {
+   "input": "یوسف‌آباد",
+   "normalize_fa": "یوسف اباد",
+   "match_key": "یوسفاباد"
+  },
+  {
+   "input": "محله یوسف آباد",
+   "normalize_fa": "محله یوسف اباد",
+   "match_key": "یوسفاباد"
+  },
+  {
+   "input": "كوي نصر",
+   "normalize_fa": "کوی نصر",
+   "match_key": "نصر"
+  },
+  {
+   "input": "شهرک غرب",
+   "normalize_fa": "شهرک غرب",
+   "match_key": "غرب"
+  },
+  {
+   "input": "منطقه ۶",
+   "normalize_fa": "منطقه 6",
+   "match_key": "6"
+  },
+  {
+   "input": "ناحیه ٣",
+   "normalize_fa": "ناحیه 3",
+   "match_key": "3"
+  },
+  {
+   "input": "خانه‌ي ما",
+   "normalize_fa": "خانه ی ما",
+   "match_key": "خانهیما"
+  },
+  {
+   "input": "نارمكِ",
+   "normalize_fa": "نارمک",
+   "match_key": "نارمک"
+  },
+  {
+   "input": "آذربایجان",
+   "normalize_fa": "اذربایجان",
+   "match_key": "اذربایجان"
+  },
+  {
+   "input": "مؤذن",
+   "normalize_fa": "موذن",
+   "match_key": "موذن"
+  },
+  {
+   "input": "برزن  «امامزاده»  (قدیم)",
+   "normalize_fa": "برزن امامزاده قدیم",
+   "match_key": "امامزادهقدیم"
+  },
+  {
+   "input": "Tehran - District 6",
+   "normalize_fa": "tehran district 6",
+   "match_key": "tehrandistrict6"
+  },
+  {
+   "input": "دروازه‌دولت/فردوسی",
+   "normalize_fa": "دروازه دولت فردوسی",
+   "match_key": "دروازهدولتفردوسی"
+  },
+  {
+   "input": "ﻛﺮﺝ",
+   "normalize_fa": "کرج",
+   "match_key": "کرج"
+  },
+  {
+   "input": "سعادت‌آباد‏",
+   "normalize_fa": "سعادت اباد",
+   "match_key": "سعادتاباد"
+  },
+  {
+   "input": "جمهوری؛ ولیعصر،۱۲",
+   "normalize_fa": "جمهوری ولیعصر 12",
+   "match_key": "جمهوریولیعصر12"
+  },
+  {
+   "input": "محلهٔ تجریش",
+   "normalize_fa": "محله تجریش",
+   "match_key": "تجریش"
+  },
+  {
+   "input": "  نیاوران  ",
+   "normalize_fa": "نیاوران",
+   "match_key": "نیاوران"
+  },
+  {
+   "input": "زعفرانیة",
+   "normalize_fa": "زعفرانیه",
+   "match_key": "زعفرانیه"
+  }
+ ]
+}

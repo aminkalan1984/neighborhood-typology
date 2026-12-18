@@ -5,19 +5,7 @@ import { useState, useCallback } from 'react';
 import { GitCompareArrows, Loader2, AlertTriangle } from 'lucide-react';
 import { CAPITAL_FA, BAND_CONFIG } from '../algorithm/types';
 import { scoreToBand } from '../algorithm/statusBands';
-import {
-  combineToAlgorithmIndicators,
-  fetchClimateHistorical,
-  fetchGeocode,
-  fetchHealthFacilities,
-  fetchOpenMeteoAirQuality,
-  fetchOSMPois,
-  fetchUNESCOEducation,
-  fetchWHOHealthIndicators,
-  fetchWalkabilityScore,
-  fetchWorldBankIndicators,
-} from '../algorithm/realDataConnectors';
-import { analyzeDecisionSupport } from '../algorithm/decisionSupportApi';
+import { analyzeNeighborhoodByName, LEVEL_FA } from '../algorithm/neighborhoodApi';
 import type { DecisionCard } from '../algorithm/types';
 
 interface Props {}
@@ -32,28 +20,15 @@ export default function NeighborhoodComparison(_props: Props) {
 
   const analyzeOne = useCallback(async (name: string): Promise<DecisionCard | null> => {
     if (!name.trim()) return null;
-    const geo = await fetchGeocode(name.trim());
-    if (!geo) throw new Error('مکان معتبر برای محله پیدا نشد.');
-    const { lat, lng } = geo;
-    const [air, pois, walkability, worldBank, who, unesco, climate, healthFacilities] = await Promise.all([
-      fetchOpenMeteoAirQuality(lat, lng).catch(() => null),
-      fetchOSMPois(lat, lng).catch(() => null),
-      fetchWalkabilityScore(lat, lng).catch(() => null),
-      fetchWorldBankIndicators().catch(() => null),
-      fetchWHOHealthIndicators().catch(() => null),
-      fetchUNESCOEducation().catch(() => null),
-      fetchClimateHistorical(lat, lng).catch(() => null),
-      fetchHealthFacilities(lat, lng).catch(() => null),
-    ]);
-    const indicatorValues = combineToAlgorithmIndicators({ air, pois, walkability, worldBank, who, unesco, climate, healthFacilities });
-    const result = await analyzeDecisionSupport({
-      neighborhoodName: name.trim(),
-      cityOrCounty: '',
-      province: '',
-      purpose: 'baseline',
-      indicatorValues,
-    });
-    return result.card;
+    const response = await analyzeNeighborhoodByName({ name: name.trim() });
+    if (response.status === 'NEEDS_DISAMBIGUATION') {
+      const options = response.candidates.slice(0, 4).map(c => `${c.nameFa} (${c.cityFa})`).join('، ');
+      throw new Error(`«${name}» مبهم است؛ نام شهر را هم بنویسید (مثلاً: ${options})`);
+    }
+    if (!response.engineCard) {
+      throw new Error(`«${name}»: ${LEVEL_FA[response.card.publication.level].label} — شواهد برای مقایسه کافی نیست`);
+    }
+    return response.engineCard;
   }, []);
 
   const handleCompare = useCallback(async () => {
@@ -69,8 +44,8 @@ export default function NeighborhoodComparison(_props: Props) {
       const b = await analyzeOne(nameB);
       setCardB(b);
       setProgress('');
-    } catch {
-      setProgress('خطا در تحلیل');
+    } catch (error) {
+      setProgress(error instanceof Error ? error.message : 'خطا در تحلیل');
     } finally {
       setLoading(false);
     }
@@ -115,6 +90,7 @@ export default function NeighborhoodComparison(_props: Props) {
         </div>
       </div>
 
+      {!loading && progress && <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-bold text-amber-900 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200">{progress}</p>}
       {/* Results */}
       {cardA && cardB && (
         <ComparisonTable a={cardA} b={cardB} />
@@ -131,11 +107,12 @@ export default function NeighborhoodComparison(_props: Props) {
 }
 
 function ComparisonTable({ a, b }: { a: DecisionCard; b: DecisionCard }) {
-  const bandColor = (score: number) => {
-    const band = scoreToBand(score);
-    return BAND_CONFIG[band].color;
-  };
-  const bandLabel = (score: number) => BAND_CONFIG[scoreToBand(score)].label;
+  // امتیاز بیعدد (امتناع هستهٔ محاسبات) خاکستری و «صادر نشد» است، نه ۰
+  const isNum = (v: number | null | undefined): v is number => typeof v === 'number' && Number.isFinite(v);
+  const bandColor = (score: number | null) => (isNum(score) ? BAND_CONFIG[scoreToBand(score)].color : '#8B8D98');
+  const bandLabel = (score: number | null) => (isNum(score) ? BAND_CONFIG[scoreToBand(score)].label : 'صادر نشد');
+  const show = (v: number | null) => (isNum(v) ? v.toFixed(1) : '—');
+  const share = (x: number | null, y: number | null) => (isNum(x) && isNum(y) && x + y > 0 ? Math.min(100, Math.max(5, (x / (x + y)) * 100)) : 0);
 
   return (
     <div className="space-y-4">
@@ -150,12 +127,12 @@ function ComparisonTable({ a, b }: { a: DecisionCard; b: DecisionCard }) {
             <div className="text-xs text-gray-400 mb-2">{row.label}</div>
             <div className="flex items-center justify-between">
               <div className="text-center">
-                <div className="text-xl font-bold" style={{ color: bandColor(row.valA) }}>{row.valA.toFixed(1)}</div>
+                <div className="text-xl font-bold" style={{ color: bandColor(row.valA) }}>{show(row.valA)}</div>
                 <div className="text-xs text-gray-500 truncate max-w-[100px]">{a.neighborhoodName}</div>
               </div>
               <div className="text-2xl text-gray-600">VS</div>
               <div className="text-center">
-                <div className="text-xl font-bold" style={{ color: bandColor(row.valB) }}>{row.valB.toFixed(1)}</div>
+                <div className="text-xl font-bold" style={{ color: bandColor(row.valB) }}>{show(row.valB)}</div>
                 <div className="text-xs text-gray-500 truncate max-w-[100px]">{b.neighborhoodName}</div>
               </div>
             </div>
@@ -168,7 +145,7 @@ function ComparisonTable({ a, b }: { a: DecisionCard; b: DecisionCard }) {
               <div
                 className="h-full rounded-full transition-all"
                 style={{
-                  width: `${Math.min(100, Math.max(5, (row.valA / (row.valA + row.valB)) * 100))}%`,
+                  width: `${share(row.valA, row.valB)}%`,
                   backgroundColor: bandColor(row.valA),
                 }}
               />

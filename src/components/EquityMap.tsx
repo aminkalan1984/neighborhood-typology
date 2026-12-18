@@ -10,12 +10,13 @@ export default function EquityMap({ gaps }: { gaps: JusticeGap[] }) {
         {gaps.map(gap => {
           const critical = gap.verdict === 'critical';
           const unequal = gap.verdict === 'unequal_but_good';
-          const color = critical ? '#E5484D' : unequal ? '#E8930C' : '#10B981';
+          const insufficient = gap.verdict === 'insufficient' || gap.gap === null;
+          const color = insufficient ? '#8B8D98' : critical ? '#E5484D' : unequal ? '#E8930C' : '#10B981';
           return (
             <article key={gap.indicatorCode} className="rounded-2xl border border-line bg-surface p-4 dark:border-wall-700 dark:bg-wall-800">
-              <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-black text-ink-700 dark:text-slate-300">{gap.indicatorCode}</span><span className="chip" style={{ color, backgroundColor: `${color}18` }}>{critical ? <AlertTriangle size={11} /> : <CheckCircle2 size={11} />}{critical ? 'بحرانی' : unequal ? 'خوب اما نابرابر' : 'عادلانه'}</span></div>
-              <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-[10px] font-bold text-ink-500 dark:text-slate-400"><span className="truncate">بهترین: {gap.bestGroup}</span><strong className="text-sm tabular-nums" style={{ color }}>شکاف {gap.gap.toFixed(1)}</strong><span className="truncate text-left">بدترین: {gap.worstGroup}</span></div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-line dark:bg-wall-700"><div className="h-full rounded-full" style={{ width: `${Math.min(100, gap.gap)}%`, backgroundColor: color }} /></div>
+              <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-black text-ink-700 dark:text-slate-300">{gap.indicatorCode}</span><span className="chip" style={{ color, backgroundColor: `${color}18` }}>{critical || insufficient ? <AlertTriangle size={11} /> : <CheckCircle2 size={11} />}{insufficient ? 'دادهٔ گروهی ناکافی — حکم صادر نشد' : critical ? 'بحرانی' : unequal ? 'خوب اما نابرابر' : 'عادلانه'}</span></div>
+              <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-[10px] font-bold text-ink-500 dark:text-slate-400"><span className="truncate">بهترین: {gap.bestGroup}</span><strong className="text-sm tabular-nums" style={{ color }}>{gap.gap === null ? 'شکاف —' : `شکاف ${gap.gap.toFixed(1)}`}</strong><span className="truncate text-left">بدترین: {gap.worstGroup}</span></div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-line dark:bg-wall-700"><div className="h-full rounded-full" style={{ width: `${gap.gap === null ? 0 : Math.min(100, gap.gap)}%`, backgroundColor: color }} /></div>
             </article>
           );
         })}

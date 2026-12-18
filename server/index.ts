@@ -12,10 +12,12 @@ import './loadEnv'; // باید نخستین import باشد — .env.local را
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { Readable } from 'node:stream';
+import { complete as aiComplete, providers as aiProviders, toMessagesResponse, type MessagesBody } from './ai/gateway';
+import { brandScrubMiddleware, scrubText } from './ai/brandScrub';
 import { fileURLToPath } from 'node:url';
 import { LOADED_ENV_FILES } from './loadEnv';
 import { createTypologyRouter } from './typologyRouter';
+import { buildDecisionSupportRouter } from './decisionSupportRouter';
 import { createExternalDataProxyRouter } from './externalDataProxy';
 import { buildKernelRouter } from './kernelRouter';
 import { createSatelliteRouter, SatelliteMetadataStore, SatelliteStacService } from './satelliteStac';
@@ -23,6 +25,21 @@ import { createSatellitePipelineRouter } from './satellitePipeline';
 import { createSourceRouter } from './sources/router';
 import { SourceRuntime } from './sources/runtime';
 import { findPython } from './kernelClient';
+import crypto from 'node:crypto';
+import { addToken, authMiddleware, loadAuthConfig } from './security/auth';
+import { corsMiddleware } from './security/cors';
+import { rateLimit } from './security/rateLimit';
+import { auditMiddleware } from './security/audit';
+import { metricsMiddleware, metricsHandler } from './ops/metrics';
+import { createNeighborhoodRouter } from './neighborhood/router';
+import { createAgenticRouter } from './agentic/router';
+import { startScheduler } from './scheduler';
+import { pgSyncStatus, startPgSync, stopPgSync } from './db/pgSync';
+import { aiHealth } from './ai/gateway';
+import { addCollector } from './ops/metrics';
+import { costReport, errorsLastHour, recordError } from './ops/ops';
+import { startBackupSchedule } from './ops/backup';
+import { syncChunksToPg } from './agentic/research/memory';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
@@ -138,29 +155,66 @@ function rateRow(prov: string, s: ProvStats) {
 }
 
 // ---------- app ----------
-const app = express();
-app.use((req, res, next) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Expose-Headers', 'X-Correlation-ID, X-Provider, X-Provider-Fallback, X-Cache, X-Provider-Latency-Ms, Warning');
-  if (req.method === 'OPTIONS') {
-    res.sendStatus(204);
-    return;
-  }
-  next();
+// ذخیره‌سازی پایدار: بازیابی از PostgreSQL پیش از ساخت مسیرها (بدون پیکربندی بی‌اثر است)
+await startPgSync();
+void syncChunksToPg().catch(() => undefined);
+startBackupSchedule();
+// متریک‌های عملیاتی لحظه‌ای برای Prometheus (/metrics)
+addCollector(() => {
+  const ps = pgSyncStatus(); const c = costReport(1).rows[0];
+  return [
+    ...aiHealth().providers.map((p) => `ara_ai_circuit_open{provider="${p.id}"} ${p.state === 'open' ? 1 : 0}`),
+    `ara_pgsync_active ${ps.active ? 1 : 0}`, `ara_pgsync_pending_files ${ps.pending}`, `ara_pgsync_failures_total ${ps.failures}`,
+    `ara_web_cost_usd_today ${c?.web.costUsd ?? 0}`, `ara_web_research_today ${c?.web.research ?? 0}`, `ara_ai_calls_today ${c?.ai.calls ?? 0}`,
+    `ara_http_5xx_last_hour ${errorsLastHour()}`,
+  ];
 });
-app.use(express.json({ limit: '2mb' }));
-// پشت nginx/Cloudflare: IP واقعی و پروتکل درست در req.ip / req.protocol
+for (const sig of ['SIGTERM', 'SIGINT'] as const) process.once(sig, () => { void stopPgSync().finally(() => process.exit(0)); });
+
+// ---------- توکن توسعهٔ محلی ----------
+// رابط کاربری صفحهٔ ورود ندارد و کاربر ناشناس فقط نقش «viewer» دارد؛ در نتیجه
+// بدون توکن، تحلیل محله و گونه‌بندی برای هر بازدیدکننده 401 می‌شود. برای اینکه
+// اجرای محلی/پیش‌نمایش کار کند، وقتی NODE_ENV=production نیست و هیچ توکنی هم
+// تنظیم نشده، یک توکن پایدار در server/data ساخته و از مسیر /api/auth/dev-token
+// به رابط کاربری داده می‌شود. در تولید این مسیر هرگز فعال نمی‌شود.
+const authConfig = loadAuthConfig();
+const DEV_TOKEN_FILE = path.join(DATA_DIR, 'dev-auth-token.txt');
+const devAuthToken: string | null = (() => {
+  if (process.env.NODE_ENV === 'production' || !authConfig.enforce || authConfig.tokens.size > 0) return null;
+  try {
+    const saved = fs.readFileSync(DEV_TOKEN_FILE, 'utf8').trim();
+    if (saved.length >= 16) return saved;
+  } catch { /* نخستین اجرا */ }
+  const created = crypto.randomBytes(24).toString('hex');
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(DEV_TOKEN_FILE, created, { mode: 0o600 });
+  } catch { /* اگر نوشتن نشد، توکن فقط تا پایان این فرایند معتبر است */ }
+  return created;
+})();
+if (devAuthToken) addToken(authConfig, devAuthToken, 'admin');
+
+const app = express();
+// CORS با فهرست مجاز (ARA_ALLOWED_ORIGINS) — دیگر «*» نیست
+app.use(corsMiddleware());
+// نام مدل‌ها و برندهای هوش مصنوعی هرگز به رابط کاربری نمی‌رسد
+app.use(brandScrubMiddleware());
+// بارگذاری سند در فریمورک ایجنتیک تا ۴۰MB است و تجزیهٔ آن با مسیریاب همان بخش انجام می‌شود
+const jsonDefault = express.json({ limit: '2mb' });
+app.use((req, res, next) => (req.path.startsWith('/api/agentic/documents') ? next() : jsonDefault(req, res, next)));
+// پشت nginx/Cloudflare باید قبل از rate limit تنظیم شود تا req.ip واقعی باشد
 app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
+// احراز هویت و نقش (ARA_API_TOKENS) + لاگ ممیزی نوشتنی‌ها + محدودیت نرخ
+app.use(authMiddleware(authConfig));
+app.use(auditMiddleware());
+app.use('/api/decision-support/analyze', rateLimit({ name: 'analyze', windowMs: 60_000, max: Number(process.env.ARA_RATE_ANALYZE_PER_MIN || 60) }));
+app.use('/api/decision-support/neighborhoods/analyze', rateLimit({ name: 'neighborhood-analyze', windowMs: 60_000, max: Number(process.env.ARA_RATE_ANALYZE_PER_MIN || 60) }));
+app.use(['/api/anthropic', '/api/ai'], rateLimit({ name: 'anthropic', windowMs: 60_000, max: Number(process.env.ARA_RATE_AI_PER_MIN || 10) }));
+app.use(metricsMiddleware());
 
 // ---------- سلامت سرویس (برای Docker healthcheck / PaaS / مانیتورینگ) ----------
 const SERVICE_STARTED_AT = new Date().toISOString();
-app.get('/health', (_req, res) => {
-  res.status(200).json({ status: 'ok' });
-});
-
-// ---------- سلامت سرویس (برای Docker healthcheck / PaaS / مانیتورینگ) ----------
+app.get('/metrics', metricsHandler);
 app.get('/api/health', (_req, res) => {
   const distIndex = fs.existsSync(path.join(DIST_DIR, 'index.html'));
   res.json({
@@ -174,8 +228,8 @@ app.get('/api/health', (_req, res) => {
     ui: distIndex ? 'built' : 'missing (dev mode: run `npm run dev`)',
     python: findPython(),
     integrations: {
-      anthropicProxy: Boolean(ANTHROPIC_API_KEY),
-      gemini: Boolean(process.env.GEMINI_API_KEY),
+      aiProxy: aiProviders().length > 0,
+      imageryAi: Boolean(process.env.GEMINI_API_KEY),
       openaq: Boolean(process.env.OPENAQ_API_KEY),
       healthsites: Boolean(process.env.HEALTHSITES_API_KEY),
       kernelServiceUrl: process.env.KERNEL_SERVICE_URL || `http://127.0.0.1:${process.env.KERNEL_SERVICE_PORT || 4105}`,
@@ -184,63 +238,62 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-// ---------- پراکسی یکسان‌مبدأ سرویس مدل (کلید فقط روی سرور می‌ماند) ----------
+// ---------- توکن توسعهٔ محلی برای رابط کاربری ----------
+// فقط خارج از تولید و فقط وقتی هیچ توکن دیگری تنظیم نشده باشد.
+app.get('/api/auth/dev-token', (_req, res) => {
+  if (!devAuthToken) {
+    res.status(404).json({ success: false, error: { code: 'NOT_FOUND', message: 'توکن توسعه در این محیط فعال نیست.' } });
+    return;
+  }
+  res.set('Cache-Control', 'no-store');
+  res.json({ success: true, data: { token: devAuthToken, role: 'admin', scope: 'local-development' } });
+});
+
+// ---------- پراکسی یکسان‌مبدأ سرویس هوش مصنوعی (کلید فقط روی سرور می‌ماند) ----------
 // در حالت توسعه، vite.config.ts این کار را می‌کند؛ در استقرار تولیدی (dist + Express)
 // همین مسیر جایگزین آن است تا باندل فرانت‌اند هرگز کلید را نبیند.
-const ANTHROPIC_BASE_URL = (process.env.ARA_ANTHROPIC_BASE_URL || 'https://tabitoken.com').replace(/\/+$/, '');
-const ANTHROPIC_API_KEY = process.env.ARA_ANTHROPIC_API_KEY || '';
-const ANTHROPIC_VERSION = process.env.ARA_ANTHROPIC_VERSION || '2023-06-01';
+const ANTHROPIC_MAX_TOKENS = Number(process.env.ARA_ANTHROPIC_MAX_TOKENS || 4000);
+/** فقط فیلدهای مجاز به سرویس هوش مصنوعی می‌رود؛ max_tokens سقف دارد تا پراکسی قابل سوءاستفاده نباشد.
+ *  انتخاب مدل فقط در سرور است (درگاه AIGW-v1)؛ مرورگر نام مدل را نمی‌داند و نمی‌فرستد. */
+function sanitizeAnthropicBody(body: unknown): MessagesBody & { stream?: boolean } {
+  const b = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const key of ['messages', 'system', 'temperature', 'stop_sequences']) {
+    if (b[key] !== undefined) out[key] = b[key];
+  }
+  const requested = Number(b.max_tokens);
+  out.max_tokens = Number.isFinite(requested) && requested > 0 ? Math.min(requested, ANTHROPIC_MAX_TOKENS) : Math.min(1024, ANTHROPIC_MAX_TOKENS);
+  return out as MessagesBody;
+}
 
-app.use('/api/anthropic', async (req, res) => {
-  if (!ANTHROPIC_API_KEY) {
-    res.status(503).json({
-      error: {
-        code: 'AI_NOT_CONFIGURED',
-        message: 'کلید ARA_ANTHROPIC_API_KEY تنظیم نشده است؛ دستیار هوشمند در حالت پاسخ محلی کار می‌کند.',
-      },
-    });
+app.use(['/api/anthropic', '/api/ai'], async (req, res) => {
+  if (!aiProviders().length) {
+    res.status(503).json({ error: { code: 'AI_NOT_CONFIGURED', message: 'سرویس هوش مصنوعی پیکربندی نشده است؛ دستیار هوشمند در حالت پاسخ محلی کار می‌کند.' } });
     return;
   }
-  if (req.method !== 'POST' && req.method !== 'GET') {
-    res.status(405).json({ error: { code: 'METHOD_NOT_ALLOWED', message: 'فقط POST/GET پشتیبانی می‌شود.' } });
+  const relative = req.originalUrl.replace(/^\/api\/(anthropic|ai)/, '').split('?')[0] || '/messages';
+  if (req.method !== 'POST' || relative !== '/messages') {
+    res.status(405).json({ error: { code: 'METHOD_NOT_ALLOWED', message: 'فقط POST /messages پشتیبانی می‌شود.' } });
     return;
   }
-  const relative = req.originalUrl.replace(/^\/api\/anthropic/, '') || '/messages';
-  const target = `${ANTHROPIC_BASE_URL}/v1${relative}`;
+  const wantsStream = Boolean((req.body as { stream?: unknown } | undefined)?.stream);
   try {
-    const upstream = await fetch(target, {
-      method: req.method,
-      headers: {
-        'content-type': 'application/json',
-        'accept': typeof req.headers.accept === 'string' ? req.headers.accept : 'application/json',
-        'x-api-key': ANTHROPIC_API_KEY,
-        'anthropic-version': ANTHROPIC_VERSION,
-      },
-      body: req.method === 'POST' ? JSON.stringify(req.body ?? {}) : undefined,
-      signal: AbortSignal.timeout(Number(process.env.ARA_ANTHROPIC_TIMEOUT_MS || 180_000)),
-    });
-    res.status(upstream.status);
-    const contentType = upstream.headers.get('content-type') || 'application/json';
-    // اگر سرویس مدل پاسخ غیر JSON بدهد (مثلاً صفحهٔ خطای HTML پشت CDN)، آن را عبور نمی‌دهیم
-    // تا کلاینت با JSON خراب مواجه نشود؛ به‌جایش خطای شفاف می‌گیرد.
-    if (!contentType.includes('json') && !contentType.includes('text/event-stream')) {
-      await upstream.text();
-      res.status(502).json({
-        error: { code: 'AI_UPSTREAM_BAD_RESPONSE', message: `سرویس مدل پاسخ غیر JSON (وضعیت ${upstream.status}) برگرداند.` },
-      });
-      return;
-    }
-    res.setHeader('content-type', contentType);
-    if (upstream.headers.get('cache-control')) res.setHeader('cache-control', upstream.headers.get('cache-control') as string);
-    // پاسخ استریم (SSE) و پاسخ معمولی هر دو پشتیبانی می‌شوند
-    if (!upstream.body) {
-      res.end(await upstream.text());
-      return;
-    }
-    Readable.fromWeb(upstream.body as Parameters<typeof Readable.fromWeb>[0]).pipe(res);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'AI upstream failed';
-    res.status(502).json({ error: { code: 'AI_UPSTREAM_ERROR', message } });
+    // درگاه: سرویس اصلی، و در صورت قطعی سرویس پشتیبان (قطع‌کنندهٔ مدار)
+    const r = await aiComplete(sanitizeAnthropicBody(req.body));
+    const msg = toMessagesResponse(r);
+    if (!wantsStream) { res.status(200).setHeader('content-type', 'application/json'); res.end(scrubText(JSON.stringify(msg))); return; }
+    // درخواست جریانی: رویدادهای استاندارد Messages با کل متن (سازگار با کلاینت‌های جریانی)
+    res.status(200).setHeader('content-type', 'text/event-stream');
+    const ev = (type: string, data: unknown) => res.write(`event: ${type}\ndata: ${scrubText(JSON.stringify(data))}\n\n`);
+    ev('message_start', { type: 'message_start', message: { ...msg, content: [] } });
+    ev('content_block_start', { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } });
+    ev('content_block_delta', { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: r.text } });
+    ev('content_block_stop', { type: 'content_block_stop', index: 0 });
+    ev('message_delta', { type: 'message_delta', delta: { stop_reason: msg.stop_reason }, usage: msg.usage });
+    ev('message_stop', { type: 'message_stop' });
+    res.end();
+  } catch {
+    res.status(502).json({ error: { code: 'AI_UPSTREAM_ERROR', message: 'سرویس هوش مصنوعی موقتاً در دسترس نیست؛ کمی بعد دوباره تلاش کنید.' } });
   }
 });
 
@@ -380,8 +433,12 @@ app.use('/api/external-data', createExternalDataProxyRouter());
 const satelliteMetadataStore = new SatelliteMetadataStore();
 const satelliteStacService = new SatelliteStacService({ store: satelliteMetadataStore });
 app.use('/api/typology', createTypologyRouter({ satelliteCatalog: satelliteMetadataStore.catalog }));
-// تصمیم‌یار جامع: تنها دروازهٔ محاسبات، هستهٔ kernel است. موتور موازی TypeScript حذف شد؛
-// همهٔ تحلیل‌ها از مسیر /api/kernel/* (server/kernelRouter.ts) عبور می‌کنند.
+// مسیر یکپارچهٔ «فقط با نام محله» (resolve → مرز → بافت → شواهد → دروازه → کارت V2)
+app.use('/api/decision-support', createNeighborhoodRouter());
+// فریمورک ایجنتیک: کاتالوگ ابزار، سیاست عامل‌ها، گراف استاندارد و سرور MCP
+app.use('/api/agentic/runs', rateLimit({ name: 'agentic-runs', windowMs: 60_000, max: Number(process.env.ARA_RATE_ANALYZE_PER_MIN || 60) }));
+app.use('/api/agentic', createAgenticRouter());
+app.use('/api/decision-support', buildDecisionSupportRouter({ satelliteCatalog: satelliteMetadataStore.catalog }));
 // دروازهٔ عمومی منابع (P0): منیفست اعلانی + کانکتور مشترک + کش دو‌لایه.
 // یک route برای همهٔ transport‌ها؛ افزودن منبع جدید فقط منیفست/کانکتور می‌خواهد.
 app.use('/api/sources', createSourceRouter({
@@ -407,10 +464,18 @@ if (fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
 }
 
 app.listen(PORT, () => {
+  startScheduler();
   console.log(`[sci] backend listening on http://localhost:${PORT}`);
   console.log(`[sci] lfs years: ${[...lfs.keys()].sort().join(', ')}; provinces: ${Object.keys(provinceMap).length}`);
   console.log(`[sci] ui: ${fs.existsSync(path.join(DIST_DIR, 'index.html')) ? 'dist (production build)' : 'served by vite dev server'}`);
   console.log(`[sci] env files: ${LOADED_ENV_FILES.length ? LOADED_ENV_FILES.join(', ') : 'none (using process env only)'}`);
+  const authCfg = authConfig;
+  console.log(`[sci] auth: enforce=${authCfg.enforce} anon=${authCfg.anonRole} tokens=${authCfg.tokens.size}`);
+  if (!authCfg.enforce) console.warn('[sci] ⚠ ARA_AUTH_ENFORCE=0 — کنترل دسترسی غیرفعال است؛ فقط برای توسعهٔ محلی.');
+  if (devAuthToken) console.warn('[sci] ⚠ توکن توسعهٔ محلی فعال است (نقش admin) — رابط کاربری خودکار آن را می‌گیرد؛ در تولید صادر نمی‌شود.');
+  if (authCfg.enforce && (authCfg.anonRole === 'admin' || authCfg.anonRole === 'operator')) {
+    console.warn(`[sci] ⚠ ARA_ANON_ROLE=${authCfg.anonRole} — کاربر ناشناس دسترسی نوشتنی دارد.`);
+  }
 });
 
 // ---------- مدیریت خطای یکپارچه ----------
@@ -425,7 +490,10 @@ app.use((err: unknown, req: express.Request, res: express.Response, _next: expre
     res.status(400).json({ success: false, error: { code: 'INVALID_JSON', message: 'بدنهٔ درخواست JSON معتبر نیست.' } });
     return;
   }
-  if (status >= 500) console.error('[error]', req.method, req.originalUrl, rawMessage);
+  if (status >= 500) {
+    console.error('[error]', req.method, req.originalUrl, rawMessage);
+    recordError({ method: req.method, route: req.path.slice(0, 120), status, code: 'INTERNAL_ERROR', message: rawMessage });
+  }
   if (!isApi) {
     res.status(status).type('text/plain').send(status >= 500 ? 'Internal Server Error' : rawMessage);
     return;

@@ -1,24 +1,24 @@
 [
   {
     "action": "add_version",
-    "neighborhood_id": "TEST-N",
+    "neighborhood_id": "tehran__m515",
     "version_id": "v1",
-    "at": "2026-09-13T13:56:17.437406+00:00",
-    "tier": "auxiliary_proxy",
-    "is_official": false,
-    "is_proxy": true,
-    "geometry_hash": "sha256:3498d02ea6376c6508f5f9fc582f777dc4926e45fc1fe92099bbbb477f5345a0",
-    "provenance_ref": "VAL-BOUNDARY-TEST"
+    "at": "2026-12-17T18:45:36.531169+00:00",
+    "tier": "official_registry",
+    "is_official": true,
+    "is_proxy": false,
+    "geometry_hash": "sha256:8413832b431fa4438ef0f39f0f88c2f11f458ca5d56e73c5d4c6c6e4a48b1fb8",
+    "provenance_ref": "BOUNDARY-tehran__m515-ff97155ecc2a5d3d"
   },
   {
     "action": "add_version",
-    "neighborhood_id": "TEST-N",
-    "version_id": "v2",
-    "at": "2026-09-13T13:56:17.455312+00:00",
-    "tier": "auxiliary_proxy",
-    "is_official": false,
-    "is_proxy": true,
-    "geometry_hash": "sha256:3498d02ea6376c6508f5f9fc582f777dc4926e45fc1fe92099bbbb477f5345a0",
-    "provenance_ref": "VAL-BOUNDARY-TEST-2"
+    "neighborhood_id": "tehran__m1415",
+    "version_id": "v1",
+    "at": "2026-12-17T18:46:27.397405+00:00",
+    "tier": "official_registry",
+    "is_official": true,
+    "is_proxy": false,
+    "geometry_hash": "sha256:3f9657f4bf402299abfff212e1b8fc5daa31dfe499957a3be2f082dd5d72e62d",
+    "provenance_ref": "BOUNDARY-tehran__m1415-3aeb5afeb2d67c4f"
   }
 ]

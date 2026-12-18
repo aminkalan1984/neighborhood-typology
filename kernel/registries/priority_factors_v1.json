@@ -1,0 +1,42 @@
+{
+  "version": "PF-v1.0",
+  "calibrated": false,
+  "status": "ASSUMPTION",
+  "provenance": "Constants moved 1:1 from src/algorithm/interventionMapper.ts (computeSeverity/computePopulation/computeLeverage/computeFeasibility/computeEquityFactor, GAP_THRESHOLD). Spec §9.3 defines the product S×P×L×F×E but NOT these scales; every value below is an uncalibrated assumption.",
+  "severity": {
+    "intervention_threshold": 75,
+    "formula": "clip((75 - capitalScore)/75, 0, 1)"
+  },
+  "population": {
+    "half_saturation": 4000,
+    "min": 0.05,
+    "max": 0.95,
+    "no_data_neutral": 0.5,
+    "formula": "clip(pop/(pop+4000), 0.05, 0.95); no population -> 0.5 (labelled)"
+  },
+  "leverage": {
+    "base": 0.4,
+    "spillover_weight": 0.4,
+    "spillover_divisor": 6,
+    "gap_weight": 0.2,
+    "gap_scale": 25,
+    "min": 0.1,
+    "max": 1.0
+  },
+  "feasibility": {
+    "base": 0.3,
+    "governance_weight": 0.5,
+    "bonus": 0.1,
+    "scale_penalty_offset": 10,
+    "scale_penalty_divisor": 50,
+    "scale_penalty_max": 0.4,
+    "min": 0.1,
+    "max": 1.0
+  },
+  "equity": {
+    "critical_on_capital": 1.0,
+    "critical_elsewhere": 0.8,
+    "none": 0.6
+  },
+  "gap_threshold": 8
+}

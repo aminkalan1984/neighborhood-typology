@@ -57,7 +57,7 @@ function deterministicFallback(report: Record<string, unknown>, language: 'fa' |
 export async function explainTypologyReport(
   report: Record<string, unknown>,
   input: ExplainInput,
-): Promise<{ text: string; ai_used: boolean; source: 'anthropic' | 'deterministic_fallback'; warning: string }> {
+): Promise<{ text: string; ai_used: boolean; source: 'ai' | 'deterministic_fallback'; warning: string }> {
   const language = input.language === 'en' ? 'en' : 'fa';
   const fallback = deterministicFallback(report, language);
   const apiKey = process.env.ARA_ANTHROPIC_API_KEY;
@@ -70,7 +70,7 @@ export async function explainTypologyReport(
     };
   }
 
-  const baseUrl = (process.env.ARA_ANTHROPIC_BASE_URL || 'https://tabitoken.com').replace(/\/$/, '');
+  const baseUrl = (process.env.ARA_ANTHROPIC_BASE_URL || 'https://api.justwoker.icu').replace(/\/$/, '');
   const endpoint = baseUrl.endsWith('/v1') ? `${baseUrl}/messages` : `${baseUrl}/v1/messages`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30_000);
@@ -83,7 +83,7 @@ export async function explainTypologyReport(
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: process.env.ARA_ANTHROPIC_MODEL || 'claude-opus-5-thinking',
+        model: process.env.ARA_LLM_MODEL || process.env.ARA_ANTHROPIC_MODEL || 'claude-opus-4-8',
         max_tokens: 900,
         system: [
           'You are an audit-safe explanation assistant for a neighborhood typology system.',
@@ -116,7 +116,7 @@ export async function explainTypologyReport(
     return {
       text,
       ai_used: true,
-      source: 'anthropic',
+      source: 'ai',
       warning: 'The model explained stored deterministic results; it did not calculate indicator values.',
     };
   } catch {

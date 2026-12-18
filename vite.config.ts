@@ -8,8 +8,6 @@ export default defineConfig(({mode}) => {
   // کلید فقط در سمت سرور (پراکسی توسعه) مصرف می‌شود و هرگز وارد باندل فرانت‌اند نمی‌شود.
   // نام متغیرها با پیشوند ARA_ تا با متغیرهای سراسری ANTHROPIC_* (مثل ابزارهای Claude Code) تداخل نکنند.
   const env = loadEnv(mode, process.cwd(), '');
-  const anthropicKey = env.ARA_ANTHROPIC_API_KEY || '';
-  const anthropicTarget = env.ARA_ANTHROPIC_BASE_URL || 'https://tabitoken.com';
   const apiProxyTarget = env.ARA_API_PROXY_TARGET || 'http://localhost:4001';
 
   return {
@@ -37,7 +35,10 @@ export default defineConfig(({mode}) => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits;
       // otherwise ignore noisy dirs (desktop DB/logs and build output) to avoid reload storms.
-      watch: process.env.DISABLE_HMR === 'true' ? null : { ignored: ['**/.freebuff/**', '**/dist/**'] },
+      watch:
+        process.env.DISABLE_HMR === 'true'
+          ? null
+          : { ignored: ['**/.freebuff/**', '**/dist/**', '**/services/mahalat-engine/data/**'] },
       proxy: {
         // Backend سینک مرکز آمار (داده‌های سنگین: LFS / سرشماری خرد)
         '/api/sci': {
@@ -74,19 +75,21 @@ export default defineConfig(({mode}) => {
           target: apiProxyTarget,
           changeOrigin: true,
         },
-        // مسیر یکسان-مبدأ به سرویس مدل: حل CORS + نگه‌داشتن کلید در سمت سرور
-        '/api/anthropic': {
-          target: anthropicTarget,
+        // توکن توسعهٔ محلی برای رابط کاربری (بدون صفحهٔ ورود)
+        '/api/auth': {
+          target: apiProxyTarget,
           changeOrigin: true,
-          ...(anthropicKey
-            ? {
-                headers: {
-                  'x-api-key': anthropicKey,
-                  'anthropic-version': '2023-06-01',
-                },
-              }
-            : {}),
-          rewrite: (p) => p.replace(/^\/api\/anthropic/, '/v1'),
+        },
+        // سرویس هوش مصنوعی از مسیر سرور (کلید و انتخاب مدل فقط در سرور؛ نام مدل از پاسخ حذف می‌شود)
+        '/api/ai': {
+          target: apiProxyTarget,
+          changeOrigin: true,
+        },
+        // موتور تحلیلی رصدخانه محلات (سرویس پایتون NeighborScope)
+        '/mahat': {
+          target: env.ARA_MAHALAT_PROXY_TARGET || 'http://127.0.0.1:8010',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/mahat/, ''),
         },
       },
     },

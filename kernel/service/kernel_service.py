@@ -16,6 +16,12 @@ Kernel Core Service — Phase 0 (فاز صفر: تصمیم معماری)
    POST /v1/ingestion/approve                       → human approval workflow (APPROVED/REJECTED)
    GET  /v1/gis/boundaries/<neighborhood_id>        → real pilot boundary metadata (append-only store)
    GET  /v1/pilot/mvp2                              → real MVP-2 pilot artifacts + gate report
+   GET  /v1/qtr/role-map                            → versioned indicator→K/Q/T/R role map
+   POST /v1/qtr/assess                              → K/Q/T/R (separate), K-T-R type, bands, chain, equity, SI/GI/IRI
+   POST /v1/qtr/priority                            → S×P×L×F×E on [0,1] factors (INVALID outside range)
+   POST /v1/qtr/no-harm                             → five no-harm filters per intervention (§9.4)
+   POST /v1/qtr/profile/validate                    → 10-part intervention profile completeness (§9.5)
+   POST /v1/qtr/stability                           → bootstrap / cut-off / leave-one-out stability (§9.4 plan)
 
  اجرا:  python kernel/service/kernel_service.py   (پورت پیش‌فرض 4105)
 """
@@ -38,14 +44,12 @@ from engine.calc_run import CalcRun, sha  # noqa: E402
 from engine.confidence import ConfidenceEngine  # noqa: E402
 from engine.bottleneck import detect_bottleneck  # noqa: E402
 from engine.calc_engine import METHODOLOGY_VERSION  # noqa: E402
-from engine.pipeline import run_decision_support  # noqa: E402
-from engine.observation import (  # noqa: E402
-    DataQualityGate, Observation, ObservationError, ObservationLedger,
-)
-from engine.registry import IndicatorRegistry  # noqa: E402
 from ingestion.ingest import IngestionService, IngestionRecord  # noqa: E402
 from ingestion.provenance_ext import ProvenanceStore  # noqa: E402
 from engine.status import Measurement  # noqa: E402
+from engine.qtr_typology import QTREngine, QTR_VERSION  # noqa: E402
+from engine.safeguards import no_harm_filter, validate_intervention_profile  # noqa: E402
+from engine import stability as _stability  # noqa: E402
 
 REG = os.path.join(KROOT, "registries")
 PILOT = os.path.join(KROOT, "pilot")
@@ -60,11 +64,6 @@ DEFAULT_PORT = int(os.environ.get("KERNEL_SERVICE_PORT", "4105"))
 SERVICE_VERSION = "kernel-service-v0.1"
 
 REGISTRY_FILES = {
-    # §7 — the single master indicator registry
-    "indicator_registry": "indicator_registry.json",
-    "core40_mapping": "core40_mapping.json",
-    "interventions": "intervention_registry.json",
-    # source layers (inputs to the build, served read-only for audit)
     "registry_419": "registry_419.json",
     "core_40": "core_40.json",
     "online_83": "online_83.json",
@@ -72,14 +71,16 @@ REGISTRY_FILES = {
     "questionnaire_15": "questionnaire_15.json",
     "sources_23": "sources_23.json",
     "weights": "weight_registry_v1.json",
-    "thresholds": "threshold_registry_v1.json",
+    "thresholds": "threshold_registry_v2.json",
     "calc_versions": "calc_version_registry.json",
+    "qtr_role_map": "qtr_role_map_v1.json",
+    "priority_factors": "priority_factors_v1.json",
+    "stability_criteria": "stability_criteria_v1.json",
 }
 
 # large registries are truncated per-request so the API stays responsive
-TRUNCATE_RECORDS = {"indicator_registry": 120, "registry_419": 80, "online_83": 83,
-                    "core_40": 40, "procedures_25": 25, "questionnaire_15": 15,
-                    "sources_23": 23}
+TRUNCATE_RECORDS = {"registry_419": 80, "online_83": 83, "core_40": 40,
+                    "procedures_25": 25, "questionnaire_15": 15, "sources_23": 23}
 
 UNIT_BY_OP = {"count_within_boundary": "count",
               "distance(euclidean_proxy_for_network)": "meter",
@@ -92,6 +93,43 @@ _INGEST_RECORDS: dict[str, dict] = {}
 
 # یک فروشگاه منشأ پایدار برای طول عمر سرویس — تا شناسه‌های VAL هرگز تکراری نشوند
 _STORE: ProvenanceStore | None = None
+
+
+_QTR: QTREngine | None = None
+
+
+def _qtr() -> QTREngine:
+    """Single QTR engine per process (role map + thresholds are read once; registries are versioned)."""
+    global _QTR
+    if _QTR is None:
+        _QTR = QTREngine(REG)
+    return _QTR
+
+
+_NUMERIC = ("OBSERVED", "ESTIMATED", "PROXY")
+
+
+def _parse_measurements(items) -> list[Measurement]:
+    """Strict parsing for /v1/qtr/*: numbers only with a numeric status, always on 0..100.
+    A non-numeric status keeps value=None (missing is never coerced to 0)."""
+    if not isinstance(items, list):
+        raise ValueError("measurements must be a list")
+    out: list[Measurement] = []
+    for i, m in enumerate(items):
+        if not isinstance(m, dict) or not m.get("indicator_code"):
+            raise ValueError(f"measurement[{i}] needs indicator_code")
+        st = m.get("status") or "WAITING_FOR_DATA"
+        val = m.get("value") if st in _NUMERIC else None
+        if st in _NUMERIC:
+            if isinstance(val, bool) or not isinstance(val, (int, float)):
+                raise ValueError(f"measurement[{i}] ({m['indicator_code']}): numeric status needs a number")
+            if not (0.0 <= float(val) <= 100.0):
+                raise ValueError(f"measurement[{i}] ({m['indicator_code']}): value {val} outside 0..100 (standardize first)")
+            val = float(val)
+        out.append(Measurement(str(m["indicator_code"]), val, st,
+                               is_proxy=bool(m.get("is_proxy", st == "PROXY")),
+                               missing_reason=m.get("missing_reason")))
+    return out
 
 
 def _store() -> ProvenanceStore:
@@ -124,15 +162,23 @@ def _error(code: str, message: str, status: int = 400, **extra):
 
 def _registry_meta() -> dict:
     w = _load_json_if(os.path.join(REG, "weight_registry_v1.json")) or {}
-    t = _load_json_if(os.path.join(REG, "threshold_registry_v1.json")) or {}
+    t = _load_json_if(os.path.join(REG, "threshold_registry_v2.json")) or {}
     cv = _load_json_if(CALC_VERSION_REGISTRY) or {"versions": []}
+    pc = t.get("pilotCompatibility") or {}
     return {
         "indicator_version": "registry-419-v1",
         "methodology_version": METHODOLOGY_VERSION,
         "weight_set": {"version": w.get("version"), "scheme": w.get("scheme"),
                        "calibrated": bool(w.get("calibrated")), "status": w.get("status")},
         "threshold_set": {"version": t.get("version"),
-                          "calibrated": bool(t.get("calibrated")), "status": t.get("status")},
+                          "calibrated": bool(t.get("calibrated")),
+                          "status": t.get("status") or ("CALIBRATED" if t.get("calibrated") else "UNCALIBRATED"),
+                          "source_file": "threshold_registry_v2.json",
+                          "normative_count": len(t.get("normative") or {}),
+                          "pilot_compatibility": {"pinnedRegistry": pc.get("pinnedRegistry"),
+                                                  "thresholdSetHash": pc.get("thresholdSetHash"),
+                                                  "appliesTo": pc.get("appliesTo") or []} if pc else None,
+                          "recalibration": t.get("recalibration") or None},
         "calculation_versions": [v.get("version_id") for v in cv.get("versions", [])],
         "files": REGISTRY_FILES,
     }
@@ -145,7 +191,7 @@ def _publish_gate(result: dict, wmeta: dict) -> dict:
     if not wmeta["weight_set"]["calibrated"]:
         reasons.append("وزن‌ها کالیبره نشده‌اند (W-v1, PENDING_VALIDATION)")
     if not wmeta["threshold_set"]["calibrated"]:
-        reasons.append("آستانه‌های L/U کالیبره نشده‌اند (T-v1, PENDING_VALIDATION)")
+        reasons.append("آستانه‌های L/U کالیبره نشده‌اند (TH-v2.1, PENDING_VALIDATION)")
     n_valid = sum(1 for p in result.get("indicators", [])
                   if p["normalized"]["status"] in ("OBSERVED", "PROXY", "ESTIMATED")
                   and p["normalized"]["value"] is not None)
@@ -158,65 +204,6 @@ def _publish_gate(result: dict, wmeta: dict) -> dict:
         "n_valid_standardized_scores": n_valid,
         "reasons": reasons,
         "rule": "kernel = مرجع رسمی محاسبات؛ انتشار عدد بدون گذر از Gate ممنوع است",
-    }
-
-
-def _indicator_registry() -> IndicatorRegistry:
-    return IndicatorRegistry(REG)
-
-
-def _indicator_registry_summary() -> dict:
-    """Single-registry catalog for the API — no second indicator reference."""
-    reg = _indicator_registry()
-    return {
-        "version": reg.version,
-        "file": "indicator_registry.json",
-        "counts": reg.counts,
-        "unmapped_codes": sorted(reg.unmapped_codes),
-        "calibration": {"version": reg.calibration_version,
-                        "calibrated": reg.calibration_calibrated},
-        "weights": reg.weight_meta(),
-        "note_fa": ("مرجع واحد معنایی شاخص‌ها (§۷). registry_419/core_40/online_83 دیگر "
-                    "رجیستر مستقل نیستند و فقط ورودی ساخت همین فایل‌اند."),
-    }
-
-
-def _drilldown_payload(run: dict, observation_id: str) -> dict:
-    """§74 drill-down: Q -> Capital -> Indicator -> Standardized -> Raw -> Observation -> Source -> Version."""
-    rows = run.get("standardized_values") or []
-    row = next((r for r in rows if r.get("observation_id") == observation_id), None)
-    if row is None:
-        return {"error": {"code": "INVALID_INPUT",
-                          "message": f"no drilldown for observation {observation_id} in run {run.get('run_id')}"}}
-    ledger = {o.get("observation_id"): o for o in (run.get("observation_ledger") or {}).get("observations", [])}
-    obs = ledger.get(observation_id) or {}
-    cap = (run.get("capital_scores") or {}).get(row.get("capital")) or {}
-    return {
-        "run_id": run.get("run_id"),
-        "observation_id": observation_id,
-        "chain": [
-            {"level": "qtr", "values": {k: (v or {}).get("value") for k, v in (run.get("qtr") or {}).items()}},
-            {"level": "capital", "code": row.get("capital"), "value": cap.get("value"),
-             "coverage": cap.get("coverage"), "status": cap.get("status")},
-            {"level": "indicator", "code": row.get("indicator_code"), "title": row.get("title"),
-             "chain_stage": row.get("chain_stage"), "qtr_target": row.get("qtr_target"),
-             "direction": row.get("direction"), "role": row.get("role")},
-            {"level": "standardized", "value": row.get("standardized"),
-             "status": row.get("standardization_status"), "reasons": row.get("standardization_reasons")},
-            {"level": "raw_value", "value": row.get("raw_value"), "unit": row.get("unit"),
-             "status": row.get("status"), "is_proxy": row.get("is_proxy")},
-            {"level": "observation", "observation": obs},
-            {"level": "source", "source_id": obs.get("source_id"), "provider": obs.get("provider"),
-             "dataset_id": obs.get("dataset_id"), "dataset_version": obs.get("dataset_version"),
-             "license": obs.get("license"), "source_tier": obs.get("source_tier")},
-            {"level": "method", "acquisition_method": obs.get("acquisition_method"),
-             "processing_method": obs.get("processing_method"), "formula_version": obs.get("formula_version")},
-            {"level": "version", "versions": run.get("versions"),
-             "fingerprint": run.get("fingerprint")},
-            {"level": "confidence", "confidence": row.get("confidence")},
-            {"level": "uncertainty", "uncertainty": row.get("uncertainty")},
-        ],
-        "rule_fa": "هیچ عدد مهمی بدون این مسیر نمایش داده نمی‌شود (§۷۴).",
     }
 
 
@@ -552,9 +539,8 @@ class Handler(BaseHTTPRequestHandler):
                 "status": "ok",
                 "kernel_root": KROOT,
                 "engine": {"calc_run_family": "CALC-v0.2",
-                           "pipeline": "NDK-pipeline-v1",
-                           "entry_point": "kernel.engine.pipeline.run_decision_support",
-                           "stages": CalcRun.STAGE_LIST},
+                           "stages": CalcRun.STAGE_LIST,
+                           "qtr_version": QTR_VERSION},
                 "registry_meta": meta,
                 "gate_summary": {
                     "weights_calibrated": meta["weight_set"]["calibrated"],
@@ -618,6 +604,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"neighborhood_id": m.group(1), "versions": vs,
                                     "append_only": True})
 
+        if path == "/v1/gis/rasters":
+            from gis.zonal import available_rasters
+            return self._send(200, {"rasters": available_rasters()})
         if path == "/v1/pilot/mvp2":
             nr = _load_json_if(os.path.join(PILOT_MVP2, "neighborhood_result.json"))
             gate = _load_json_if(os.path.join(PILOT_MVP2, "gate_report_mvp2.json"))
@@ -627,71 +616,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"neighborhood_result": nr, "gate_report": gate,
                                     "coverage": cov, "artifact_dir": PILOT_MVP2})
 
+        if path == "/v1/qtr/role-map":
+            return self._send(200, {"role_map": _qtr().role_map, "versions": _qtr().versions})
+
         if path == "/v1/gate":
             gate = _load_json_if(os.path.join(PILOT_MVP2, "gate_report_mvp2.json"))
             if gate is None:
                 raise FileNotFoundError("gate report missing")
             return self._send(200, gate)
-
-        # ---- canonical Decision Support API (§63) ----------------------------
-        if path == "/v1/decision-support/registries":
-            return self._send(200, {"indicator_registry": _indicator_registry_summary(),
-                                    "registries": _registry_meta()})
-
-        if path == "/v1/decision-support/sources":
-            inv = _load_json_if(os.path.join(REG, "source_inventory.json")) or {}
-            src = _load_json_if(os.path.join(REG, "sources_23.json")) or {}
-            return self._send(200, {"source_registry": {
-                "tiers": {"1": "رسمی مرجع", "2": "رسمی مشتق/GIS", "3": "علمی سنجش‌ازدور",
-                          "4": "API بازتولیدپذیر", "5": "پیمایش/میدانی اعتبارسنجی‌شده",
-                          "6": "پروکسی/کمکی (OSM اینجاست، نه مرجع خودکار)"},
-                "inventory_count": len(inv.get("records", inv) if isinstance(inv, dict) else []),
-                "records": src.get("records", [])[:50],
-                "note_fa": "OSM در جایگاه «open auxiliary / operational GIS» است، نه مرجع خودکار (§۵۴).",
-            }})
-
-        m = re.fullmatch(r"/v1/decision-support/runs/([^/]+)/drilldown/([^/]+)", path)
-        if m:
-            run_id, oid = m.group(1), m.group(2)
-            run = _RUNS.get(run_id)
-            if not run:
-                return self._send(*_error("INVALID_INPUT", f"unknown run_id: {run_id}", 404))
-            payload = _drilldown_payload(run, oid)
-            if "error" in payload:
-                return self._send(*_error("INVALID_INPUT", payload["error"]["message"], 404))
-            return self._send(200, payload)
-
-        m = re.fullmatch(r"/v1/decision-support/runs/([^/]+)/(assessment|diagnosis|interventions|evaluation)", path)
-        if m:
-            run_id, section = m.group(1), m.group(2)
-            run = _RUNS.get(run_id)
-            if not run:
-                return self._send(*_error("INVALID_INPUT", f"unknown run_id: {run_id}", 404))
-            mapping = {
-                "assessment": ["capital_scores", "caueo", "qtr", "confidence", "uncertainty", "publication_gate"],
-                "diagnosis": ["bottleneck", "bottleneck_address", "causal_diagnosis", "equity", "vulnerability", "risk"],
-                "interventions": ["intervention_portfolio"],
-                "evaluation": ["evaluation_plan"],
-            }
-            return self._send(200, {"run_id": run_id, "section": section,
-                                    "versions": run.get("versions"),
-                                    "fingerprint": run.get("fingerprint"),
-                                    "data": {k: run.get(k) for k in mapping[section]}})
-
-        m = re.fullmatch(r"/v1/decision-support/runs/([^/]+)", path)
-        if m:
-            run = _RUNS.get(m.group(1))
-            if not run:
-                return self._send(*_error("INVALID_INPUT", f"unknown run_id: {m.group(1)}", 404))
-            return self._send(200, run)
-
-        m = re.fullmatch(r"/v1/decision-support/neighborhoods/([^/]+)/boundary", path)
-        if m:
-            payload = _boundary_payload(m.group(1))
-            if not payload:
-                return self._send(*_error("SOURCE_UNAVAILABLE",
-                                          f"no boundary registered for {m.group(1)} (بدون جعل مرز)", 404))
-            return self._send(200, payload)
 
         return self._send(*_error("INVALID_INPUT", f"no route: {path}", 404))
 
@@ -716,57 +648,6 @@ class Handler(BaseHTTPRequestHandler):
             _RUNS[result["run_id"]] = result
             return self._send(200, result)
 
-        # ---- canonical Decision Support API (§63, §64) ------------------------
-        # Every route below ends in NeighborhoodDecisionKernel.run(...) — i.e.
-        # engine.pipeline.run_decision_support. Nothing is computed here.
-        if path == "/v1/decision-support/observations":
-            obs = body.get("observations")
-            if not isinstance(obs, list) or not obs:
-                return self._send(*_error("INVALID_INPUT", "observations must be a non-empty list", 422))
-            try:
-                ledger = ObservationLedger()
-                for raw in obs:
-                    ledger.add(Observation(**(raw if isinstance(raw, dict) else {})))
-            except ObservationError as e:
-                return self._send(*_error("INVALID_INPUT", str(e), 422))
-            gate = DataQualityGate(_indicator_registry()).apply(ledger)
-            return self._send(200, {
-                "accepted": True,
-                "n_observations": len(obs),
-                "status_counts": ledger.status_counts(),
-                "quality_gate": {"n_admitted": gate["n_admitted"], "n_rejected": gate["n_rejected"],
-                                 "coverage": gate["coverage"],
-                                 "rejected": [{"observation_id": r["observation"]["observation_id"],
-                                               "indicator_code": r["observation"]["indicator_code"],
-                                               "status": r["observation"]["status"],
-                                               "decision_fa": r["gate"]["decision_fa"]}
-                                              for r in gate["rejected"]]},
-                "note_fa": "ثبت مشاهده عددی تولید نمی‌کند؛ عدد فقط از اجرای Kernel می‌آید.",
-            })
-
-        if path == "/v1/decision-support/runs":
-            obs = body.get("observations")
-            if not isinstance(obs, list) or not obs:
-                return self._send(*_error("INVALID_INPUT", "observations must be a non-empty list", 422))
-            data_version = str(body.get("data_version") or "unspecified").strip() or "unspecified"
-            try:
-                result = run_decision_support(
-                    observations=obs,
-                    neighborhood=body.get("neighborhood"),
-                    boundary=body.get("boundary"),
-                    equity_inputs=body.get("equity_inputs"),
-                    risk_inputs=body.get("risk_inputs"),
-                    vulnerability_inputs=body.get("vulnerability_inputs"),
-                    intervention_candidates=body.get("intervention_candidates"),
-                    portfolio_constraints=body.get("portfolio_constraints"),
-                    causal_evidence=body.get("causal_evidence"),
-                    data_version=data_version,
-                ).as_dict()
-            except ObservationError as e:
-                return self._send(*_error("INVALID_INPUT", str(e), 422))
-            _RUNS[result["run_id"]] = result
-            return self._send(200, result)
-
         if path == "/v1/ingestion/validate":
             return self._ingestion_validate(body)
 
@@ -777,7 +658,98 @@ class Handler(BaseHTTPRequestHandler):
         if m:
             return _boundary_add_version_impl(self, m.group(1), body)
 
+        if path == "/v1/gis/zonal-stats":
+            return self._zonal_stats(body)
+
+        if path.startswith("/v1/qtr/"):
+            return self._qtr_route(path, body)
+
         return self._send(*_error("INVALID_INPUT", f"no route: {path}", 404))
+
+    # ---- Q/T/R, typology, safeguards, stability (kernel = sole numeric source) ----
+    def _qtr_route(self, path: str, body: dict):
+        q = _qtr()
+        if path == "/v1/qtr/assess":
+            if not body.get("measurements"):
+                return self._send(*_error("INVALID_INPUT", "measurements must be a non-empty list"))
+            try:
+                ms = _parse_measurements(body.get("measurements"))
+            except (ValueError, AssertionError) as e:
+                return self._send(*_error("INVALID_INPUT", f"bad measurement: {e}"))
+            groups = body.get("groups") if isinstance(body.get("groups"), dict) else None
+            group_n = body.get("group_n") if isinstance(body.get("group_n"), dict) else None
+            series = body.get("problem_series")
+            series = [tuple(x) for x in series] if isinstance(series, list) else None
+            res = q.assess(ms, groups, group_n,
+                           safeguard_inputs=body.get("safeguard_inputs") if isinstance(body.get("safeguard_inputs"), dict) else None,
+                           learning=body.get("learning") if isinstance(body.get("learning"), dict) else None,
+                           problem_series=series)
+            res["computed_at"] = _now_iso()
+            return self._send(200, res)
+
+        if path == "/v1/qtr/priority":
+            f = {k: body.get(k) for k in ("severity", "population", "leverage", "feasibility", "equity")}
+            return self._send(200, q.priority(**f).as_dict())
+
+        if path == "/v1/qtr/no-harm":
+            items = body.get("interventions")
+            if not isinstance(items, list) or not items:
+                return self._send(*_error("INVALID_INPUT", "interventions must be a non-empty list"))
+            keys = ("capital_deltas", "si_forecast", "si_observed", "affordability_delta", "displacement_risk",
+                    "has_baseline", "has_owner", "is_major_physical", "has_social_impact_assessment")
+            out = [no_harm_filter({"id": it.get("id")}, **{k: it.get(k) for k in keys}) for it in items
+                   if isinstance(it, dict)]
+            return self._send(200, {"results": out, "rule": "ورودی نامعلوم = REVIEW، هرگز PASS"})
+
+        if path == "/v1/qtr/profile/validate":
+            return self._send(200, validate_intervention_profile(body.get("profile") or {}))
+
+        if path == "/v1/qtr/stability":
+            crit = _stability.load_criteria(REG)
+            out: dict = {"criteria_version": crit.get("version")}
+            try:
+                if body.get("samples"):
+                    fixed = _parse_measurements(body.get("fixed") or [])
+                    bs = crit.get("bootstrap") or {}
+                    replicates = int(min(int(body.get("replicates") or bs.get("replicates", 1000)), 5000))
+                    out["bootstrap"] = _stability.bootstrap_type_stability(
+                        q, fixed, body["samples"], replicates=replicates,
+                        seed=int(body.get("seed") or bs.get("seed", 20261216)),
+                        min_agreement=float(bs.get("min_agreement", 0.8)))
+                hoods = body.get("neighborhoods")
+                if isinstance(hoods, dict) and hoods:
+                    parsed = {nid: _parse_measurements(v) for nid, v in hoods.items()}
+                    pairs = (crit.get("cutoff_sensitivity") or {}).get("pairs") or [[35, 65], [45, 55]]
+                    out["cutoff"] = _stability.cutoff_sensitivity(q, parsed, pairs=[tuple(p) for p in pairs])
+                    out["leave_one_out"] = _stability.leave_one_out(
+                        q, parsed, max_share=float((crit.get("leave_one_out") or {}).get("max_type_change_share", 0.2)))
+                if isinstance(body.get("raw_values"), dict):
+                    lu = crit.get("lu_sensitivity") or {}
+                    out["lu_sensitivity"] = _stability.lu_sensitivity(
+                        q.engine, body["raw_values"], shift=float(lu.get("relative_shift", 0.1)),
+                        max_steps=int(lu.get("max_band_steps", 1)))
+            except (ValueError, AssertionError) as e:
+                return self._send(*_error("INVALID_INPUT", str(e)))
+            if len(out) == 1:
+                return self._send(*_error("INVALID_INPUT", "provide samples, neighborhoods and/or raw_values"))
+            return self._send(200, out)
+
+        return self._send(*_error("INVALID_INPUT", f"no route: {path}", 404))
+
+    # ---- zonal stats ----
+    def _zonal_stats(self, body: dict):
+        from gis.zonal import ZonalError, zonal_stats
+        geometry = body.get("geometry")
+        raster_id = body.get("raster_id")
+        if not isinstance(geometry, dict) or not isinstance(raster_id, str):
+            return self._send(*_error("INVALID_INPUT", "geometry و raster_id لازم است"))
+        try:
+            city = body.get("city") if isinstance(body.get("city"), str) else None
+            groups = body.get("class_groups") if isinstance(body.get("class_groups"), dict) else None
+            result = zonal_stats(raster_id, geometry, body.get("cell_centers"), body.get("cell_size_m"), body.get("threshold"), city, groups)
+        except ZonalError as exc:
+            return self._send(*_error(exc.code, str(exc), 422))
+        return self._send(200, {"result": result, "computed_at": _now_iso()})
 
     # ---- ingestion ----
     def _ingestion_validate(self, body: dict):

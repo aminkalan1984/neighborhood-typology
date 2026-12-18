@@ -4,6 +4,14 @@ import test from 'node:test';
 import express from 'express';
 import { createTypologyRouter } from './typologyRouter';
 import { MemoryTypologyStore } from './typologyStore';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// لایه‌های حجیم public/data (کاتالوگ ۲۱۷۵۲ فایل و places.json) در مخزن نیستند و با
+// scripts/extract_pbf_layers.py ساخته می‌شوند. بدون آن‌ها این تست‌ها «رد» نمی‌شوند، صریحاً skip می‌شوند.
+const PUBLIC_DATA_DIR = path.resolve(process.env.ARA_PUBLIC_DATA_DIR || path.join(process.cwd(), 'public', 'data'));
+const NO_CATALOG = !fs.existsSync(path.join(PUBLIC_DATA_DIR, 'typology', 'source_catalog.json')) && 'public/data/typology/source_catalog.json موجود نیست';
+const NO_PLACES = !fs.existsSync(path.join(PUBLIC_DATA_DIR, 'pbf', 'places.json')) && 'public/data/pbf/places.json موجود نیست';
 
 test('exposes the resumable typology lifecycle over HTTP', async (context) => {
   const app = express();
@@ -48,7 +56,7 @@ test('exposes the resumable typology lifecycle over HTTP', async (context) => {
   assert.equal(invalidBody.error.code, 'INVALID_RUN_ID');
 });
 
-test('exposes a compact catalog summary for the 419-indicator audit dashboard', async (context) => {
+test('exposes a compact catalog summary for the 419-indicator audit dashboard', { skip: NO_CATALOG }, async (context) => {
   const app = express();
   app.use('/api/typology', createTypologyRouter({ store: new MemoryTypologyStore(), codeVersion: 'test' }));
   const server = app.listen(0, '127.0.0.1');
@@ -68,7 +76,7 @@ test('exposes a compact catalog summary for the 419-indicator audit dashboard', 
   assert.ok(Object.keys(body.data.indicator_links).length >= 419);
 });
 
-test('searches local Iranian neighborhood points without requiring city or province input', async (context) => {
+test('searches local Iranian neighborhood points without requiring city or province input', { skip: NO_PLACES }, async (context) => {
   const app = express();
   app.use('/api/typology', createTypologyRouter({ store: new MemoryTypologyStore(), codeVersion: 'test' }));
   const server = app.listen(0, '127.0.0.1');
@@ -142,7 +150,7 @@ test('creates a run from a selected local location while city and province are o
   assert.equal(body.data.candidates[0].city_or_county, 'مشهد');
 });
 
-test('serves Tehran and Karaj neighborhood polygons with provenance metadata', async (context) => {
+test('serves Tehran, Karaj and Khomein neighborhood polygons with provenance metadata', async (context) => {
   const app = express();
   app.use('/api/typology', createTypologyRouter({ store: new MemoryTypologyStore(), codeVersion: 'test' }));
   const server = app.listen(0, '127.0.0.1');
@@ -155,9 +163,12 @@ test('serves Tehran and Karaj neighborhood polygons with provenance metadata', a
   const response = await fetch(`http://127.0.0.1:${port}/api/typology/locations/boundaries`);
   assert.equal(response.status, 200);
   const body = await response.json() as { data: { features: Array<{ geometry: { type: string }; properties: { city_or_county: string; boundary_quality: string; area_km2: number | null; candidate_id: string; canonical_name: string; center: { lat: number; lng: number } } }> } };
-  assert.equal(body.data.features.length, 497);
+  assert.equal(body.data.features.length, 520);
   assert.ok(body.data.features.some((feature) => feature.properties.city_or_county === 'تهران' && feature.properties.boundary_quality === 'authoritative'));
   assert.ok(body.data.features.some((feature) => feature.properties.city_or_county === 'کرج' && feature.properties.boundary_quality === 'confirmed_osm'));
+  const khomein = body.data.features.filter((feature) => feature.properties.city_or_county === 'خمین');
+  assert.equal(khomein.length, 23);
+  assert.ok(khomein.every((feature) => feature.properties.boundary_quality === 'provisional'), 'مرز مشتق خمین باید پروکسی باشد');
   assert.ok(body.data.features.every((feature) => ['Polygon', 'MultiPolygon'].includes(feature.geometry.type)));
 
   const pointResponse = await fetch(`http://127.0.0.1:${port}/api/typology/locations/search?q=%DA%AF%D9%88%D9%87%D8%B1%D8%AF%D8%B4%D8%AA`);
